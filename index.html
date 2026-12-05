@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ibiza Sept 2027 Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a club flyer for friends, warm and loud but tidy
+   IDEA: a late-season party flyer pinned to a villa fridge
+   PICTURE: dusk over Es Vedra, a catamaran with decks, sun sinking
+   COLOUR and TYPE: deep Med blue, sunset coral, sand; Unbounded + Inter
+   LAYOUT: flyer hero, then vote sections stacked, tallies inline */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#0c1726);--ink:light-dark(#10202f,#f2ebe0);--sea:#0f3b63;--coral:#ff6a4d;--sun:#ffb547;--sand:light-dark(#f1e4cf,#16243a);--line:light-dark(#e2d4bd,#243651);--mute:light-dark(#5b6878,#a5b0bf);--card:light-dark(#fff,#122036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}h3{font-size:17px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:6px 0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:linear-gradient(180deg,#1b2d55 0%,#5a3a6b 45%,#ff7a52 100%);color:#fff7ec;padding:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(36px,6vw,64px)}
+.hero p{max-width:46ch;color:#ffe9d6;margin:14px 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.facts span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.scene{display:block;width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Ibiza, late summer 2027</h1>
+    <p>Beaches, long lunches, boats, and a couple of proper club nights. Vote on dates, heart what you want, and the tallies update for everyone.</p>
+    <div class="facts">
+      <span>6 to 8 of us</span><span>~6 nights</span><span>Sept highs ~28°C / 82°F</span><span>Sea ~25°C / 77°F</span>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 640 360" role="img" aria-label="Sunset over the sea with a rock island and a catamaran">
+    <defs>
+      <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c2"/><stop offset=".55" stop-color="#ffc35a"/><stop offset="1" stop-color="#ff8a4d" stop-opacity="0"/></radialGradient>
+      <linearGradient id="seaG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e0674d"/><stop offset=".25" stop-color="#5a3d6e"/><stop offset="1" stop-color="#0f2a4d"/></linearGradient>
+      <linearGradient id="rockG" x1="0" x2="1"><stop offset="0" stop-color="#2a1c38"/><stop offset=".6" stop-color="#3d2747"/><stop offset="1" stop-color="#6b3e52"/></linearGradient>
+    </defs>
+    <circle cx="360" cy="200" r="120" fill="url(#sunG)"/>
+    <circle cx="360" cy="205" r="46" fill="#ffd27a"/>
+    <path d="M150 232 L205 120 L232 98 L262 140 L300 150 L338 232 Z" fill="url(#rockG)"/>
+    <path d="M232 98 L262 140 L250 232 L222 232 Z" fill="#7a4a5c" opacity=".45"/>
+    <rect x="0" y="230" width="640" height="130" fill="url(#seaG)"/>
+    <g fill="#ffd9a0" opacity=".7"><rect x="330" y="244" width="60" height="3" rx="1.5"/><rect x="315" y="258" width="90" height="3" rx="1.5"/><rect x="340" y="274" width="42" height="3" rx="1.5"/><rect x="300" y="292" width="120" height="2" rx="1"/></g>
+    <g transform="translate(430 250)">
+      <path d="M0 40 L170 40 L156 56 L12 56 Z" fill="#0b1830"/>
+      <path d="M8 40 L162 40 L162 34 L8 34 Z" fill="#f6efe4"/>
+      <rect x="40" y="16" width="70" height="18" rx="3" fill="#f6efe4"/>
+      <rect x="50" y="21" width="14" height="7" rx="1.5" fill="#1b2d55"/><rect x="70" y="21" width="14" height="7" rx="1.5" fill="#1b2d55"/>
+      <line x1="78" y1="16" x2="78" y2="-96" stroke="#f6efe4" stroke-width="3"/>
+      <path d="M80 -92 L80 12 L140 12 Z" fill="#fff4e6" opacity=".9"/>
+      <g fill="#ff6a4d"><circle cx="122" cy="28" r="4"/><circle cx="132" cy="28" r="4"/></g>
+      <rect x="116" y="31" width="22" height="3" fill="#0b1830"/>
+    </g>
+    <g fill="#ffe2b8" opacity=".55"><circle cx="490" cy="70" r="1.6"/><circle cx="560" cy="44" r="1.2"/><circle cx="90" cy="60" r="1.4"/><circle cx="40" cy="120" r="1"/></g>
+  </svg>
+</div></header>
+
+<style>
+.who{background:var(--sand);border-bottom:1px solid var(--line)}
+.who .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+#status{font-weight:500}.nameform{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.nameform input,.nameform select{min-height:44px;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink)}.nameform button{min-height:44px;border:0;border-radius:10px;padding:0 16px;background:var(--sea);color:#fff;font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:14px}
+.nav{display:flex;gap:6px;overflow-x:auto}.nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:99px;font-size:14px}
+</style>
+<section class="band who" style="padding-block:16px"><div class="wrap">
+  <div><div id="status">Connecting to the shared board…</div><div class="chips" id="voters"></div>
+  <form id="nameForm" class="nameform"><label for="nameIn">Your name</label><input id="nameIn" maxlength="40" autocomplete="nickname" placeholder="e.g. Ethan" required><button type="submit">Save</button>
+  <select id="claim" hidden aria-label="Already voted on another device? Pick your name"><option value="">Voted on another device?</option></select></form></div>
+  <nav class="nav scroll" aria-label="Sections"><a href="#dates">Dates</a><a href="#music">Music</a><a href="#boats">Boats</a><a href="#stay">Stay</a><a href="#tally">Tally</a></nav>
+</div></section>
+
+<style>
+.wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.win .d{font-family:Unbounded,sans-serif;font-size:19px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--sand);margin-right:4px}
+.tag.hot{background:var(--coral);color:#fff}
+.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vote button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.vote button[aria-pressed=true][data-v=yes]{background:#1f8a5b;border-color:#1f8a5b;color:#fff}
+.vote button[aria-pressed=true][data-v=maybe]{background:var(--sun);border-color:var(--sun);color:#2b1a00}
+.vote button[aria-pressed=true][data-v=no]{background:#8a8f99;border-color:#8a8f99;color:#fff}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--sand)}
+.bar i{display:block}.bar .y{background:#1f8a5b}.bar .m{background:var(--sun)}
+.names{font-size:13px;color:var(--mute);min-height:1.2em}
+.cmts p{margin:0 0 4px;font-size:14px;background:var(--sand);border-radius:8px;padding:6px 10px}.cmts:empty{display:none}
+.cin{width:100%;min-height:44px;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);margin-top:-4px}
+</style>
+<section class="band" id="dates"><div class="wrap">
+  <h2>Pick our dates</h2>
+  <p class="lede">Six Thursday-to-Wednesday windows, so every option gets a weekend plus a Monday (Circoloco's night at DC10). Vote yes, maybe, or no on each, and leave a comment if you have a constraint or a preference. Late September into mid October is closing-party season; early September has the warmest sea and every residency still running.</p>
+  <div class="wins" id="wins"></div>
+  <p class="small" style="margin-top:12px">What's listed as "likely on" is based on 2026's schedule. 2027 dates are not announced yet, so treat these as patterns, not bookings.</p>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filters button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+.item p{margin:2px 0 0;font-size:15px}.item h3 a,.watch a,.lede a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.item h3 a:hover{color:var(--coral)}.item .meta{font-size:13px;color:var(--mute)}
+.heart{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px}
+.heart[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.who-likes{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.watch{background:var(--sea);color:#eef4fb;border-radius:14px;padding:16px 18px;margin:12px 0 4px}
+.watch b{color:var(--sun)}
+</style>
+<section class="band" id="music" style="background:var(--sand)"><div class="wrap">
+  <h2>Club nights worth planning around</h2>
+  <div class="watch"><b>When will 2027 be announced?</b> In 2026, residency announcements landed mostly in January and February (Carl Cox, Defected, the [UNVRS] lineup and others), and closing-party dates firmed up over the summer. Expect the same rhythm: lock dates loosely now, then buy tickets once 2027 lineups drop around early 2027. Track it on <a href="https://www.beatportal.com/articles/1281659-ibiza-2026-dj-residencies" target="_blank" rel="noopener">Beatportal's residency guide</a> and the <a href="https://ticketsibiza.com/ibiza-calendar/ibiza-closing-parties-calendar/" target="_blank" rel="noopener">closing-party calendar</a>.</div>
+  <p class="lede">House, techno, and bass picks, leaning underground over EDM. Heart the ones you'd want to hit. Dates shown are from the 2026 season as a guide to which night of the week each party runs.</p>
+  <div class="filters" role="group" aria-label="Filter by genre">
+    <button data-g="all" aria-pressed="true">All</button><button data-g="house" aria-pressed="false">House</button><button data-g="techno" aria-pressed="false">Techno</button><button data-g="bass" aria-pressed="false">Bass / DnB</button><button data-g="closing" aria-pressed="false">Closing parties</button>
+  </div>
+  <div class="list" id="events"></div>
+</div></section>
+
+<section class="band" id="boats"><div class="wrap">
+  <h2>Boats, decks and water</h2>
+  <p class="lede">Yes, you can DJ on a boat. Several private charters rent Pioneer gear and take a USB, or let you bring your own DJ. Day trips stop for swimming, paddleboards and snorkelling.</p>
+  <div class="list" id="boatList"></div>
+  <p class="small" style="margin-top:12px">Prices are as listed by each operator for 2026 and will change for 2027. Confirm the deck model (CDJ or XDJ) and USB format before you prep a set.</p>
+</div></section>
+
+<style>
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-bottom:18px}
+.area{border-left:4px solid var(--coral);background:var(--card);border-radius:10px;padding:12px 14px}
+.area h3{font-size:15px;margin-bottom:4px}.area p{margin:0;font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="stay" style="background:var(--sand)"><div class="wrap">
+  <h2>Where to stay</h2>
+  <p class="lede">For this trip (chill days, a few big nights), a villa between Ibiza Town and Playa d'en Bossa is the sweet spot: DC10, Hï, [UNVRS] and Pacha are all a short taxi away. San Antonio wins on sunsets and price; Santa Eulalia on calm. More in <a href="https://www.ibiza-spotlight.com/magazine/2025/01/feature-ibiza-virgin-guide-where-stay-ibiza" target="_blank" rel="noopener">Ibiza Spotlight's area guide</a>.</p>
+  <div class="areas" id="areas"></div>
+  <div class="list" id="stayList"></div>
+  <p class="small" style="margin-top:12px">Budget assumption: about $150 to $250 per person per night. Balearic tourist tax is about €2.20 per person per night on top, and some villas need a 7-night minimum.</p>
+</div></section>
+
+<style>
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tcard ol{margin:8px 0 0;padding-left:20px}.tcard li{margin:4px 0}
+.note{width:100%;min-height:90px;font:16px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+</style>
+<section class="band" id="tally"><div class="wrap">
+  <h2>Where the group is landing</h2>
+  <p class="lede">Live totals from everyone's votes. Dates count yes as 2 and maybe as 1.</p>
+  <div class="tally" id="tallyBox"></div>
+  <div style="margin-top:18px;max-width:640px">
+    <label for="note"><h3 style="margin-bottom:6px">Your note to the group</h3></label>
+    <textarea id="note" class="note" placeholder="Flights you're eyeing, PTO limits, must-dos…"></textarea>
+    <div class="small" id="notes"></div>
+  </div>
+</div></section>
+
+<footer class="band small" style="border-top:1px solid var(--line)"><div class="wrap">Anyone with this link can vote, so keep it in the group chat. 
+Event info from 2026 listings on Resident Advisor, Ibiza Spotlight, ticketsibiza.com, DJ Mag, Ibiza Rocks and venue sites. Boat details from TicketMarketIbiza, SamBoat and Click&amp;Boat listings. Stays from Airbnb, Vrbo, Expedia and hotel sites. Check every price and date before booking.
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WINS=[
+ {id:'w1',d:'Sep 2 – 8',t:['US Labor Day Mon 6th','Peak warmth'],on:'All residencies running. Mondays at DC10, Defected Thursdays, Pikes Tuesdays at 528. In 2026 Bass Jamz had a Fri 4 Sep date.'},
+ {id:'w2',d:'Sep 9 – 15',t:['Full season'],on:'Still mid-season: Resistance techno Wednesdays at Amnesia ran into mid September in 2026, plus Circoloco and Defected.'},
+ {id:'w3',d:'Sep 16 – 22',t:['Crowds thinning'],on:'Some residencies wrap up around now (Resistance ended 16 Sep in 2026). Good balance of calmer beaches and full club week.'},
+ {id:'w4',d:'Sep 23 – 29',t:['Closings begin','hot'],on:'Closing-party season kicks off. In 2026: Bass Jamz Sun 27 Sep, Capriati Metamorfosi closing Tue 29 Sep.'},
+ {id:'w5',d:'Sep 30 – Oct 6',t:['Big closings','hot'],on:'In 2026 this weekend had Carl Cox and Solomun closings (Sun 4 Oct), Glitterbox and elrow closings. Expect high prices.'},
+ {id:'w6',d:'Oct 7 – 12',t:['Grand finale','hot'],on:'Hï and Amnesia closings (Fri 9 and Sat 10 Oct in 2026) and Circoloco closing at DC10 (Mon 12 Oct in 2026). Sea cooling a bit.'}
+];
+const EVENTS=[
+ {id:'e1',u:'https://de.ra.co/news/84796',g:['house','techno'],n:'Circoloco',v:'DC10 · Mondays',p:'The island\'s long-running underground party, house and techno. Ran 27 Apr to 12 Oct in 2026.'},
+ {id:'e2',u:'https://djmag.com/news/amnesia-ibiza-announces-full-2026-pyramid-line-amelie-lens-jeff-mills-more',g:['techno'],n:'Pyramid',v:'Amnesia',p:'Amnesia\'s techno series; 2026 billed Amelie Lens, Jeff Mills and more.'},
+ {id:'e3',u:'https://electronicgroove.com/?p=190383',g:['techno'],n:'Resistance',v:'Amnesia · Wednesdays',p:'Adam Beyer every date with ARTBAT, Eric Prydz, Boris Brejcha. Jul 22 to Sep 16 in 2026.'},
+ {id:'e4',u:'https://www.ibizarocks.com/?p=65012',g:['house'],n:'Defected',v:'Chinois · Thursdays',p:'Classic and new house; Kerri Chandler, Sam Divine, Riva Starr in 2026. May 7 to Oct 8 in 2026.'},
+ {id:'e5',u:'https://electronicgroove.com/?p=188586',g:['house'],n:'Pikes Presents',v:'528 Ibiza · Tuesdays',p:'Carl Craig, Bonobo, Basement Jaxx, Groove Armada in 2026. Ran to Oct 6.'},
+ {id:'e6',u:'https://www.ibizarocks.com/?p=65367',g:['bass'],n:'Gaskin\'s Bass Jamz',v:'528 Ibiza · select dates',p:'UK bass-leaning house; four 2026 shows including Fri 4 Sep and Sun 27 Sep.'},
+ {id:'e7',u:'https://www.ibizarocks.com/?p=66302',g:['bass'],n:'Makino DnB at Sigma',v:'Sigma · monthly',p:'A newer monthly drum and bass residency, one of the few proper DnB nights on the island.'},
+ {id:'e8',u:'https://djmag.com/news/carl-cox-shares-full-unvrs-ibiza-2026-residency-line',g:['house','techno','closing'],n:'Carl Cox closing',v:'[UNVRS] · Sunday',p:'Sun 4 Oct in 2026. Bigger room, bigger crowd.'},
+ {id:'e9',u:'https://www.technoairlines.com/blog/ibiza-closing-parties-guide',g:['house','closing'],n:'Solomun +1 closing',v:'Pacha · Sunday',p:'All-night-long closing on Sun 4 Oct in 2026.'},
+ {id:'e10',u:'https://www.ibiza-spotlight.com/magazine/2026/09/ibiza-2026-closing-party-guide-part-five',g:['house','techno','closing'],n:'Hï Ibiza closing',v:'Hï Ibiza · Friday',p:'2026: Loco Dice, East End Dubs, Hot Since 82, Butch (Fri 9 Oct).'},
+ {id:'e11',u:'https://www.ibiza-spotlight.com/magazine/2026/09/ibiza-2026-closing-party-guide-part-three',g:['techno','closing'],n:'Capriati Metamorfosi closing',v:'Amnesia · Tuesday',p:'Joseph Capriati\'s techno night closed Tue 29 Sep in 2026.'},
+ {id:'e12',u:'https://www.technoairlines.com/blog/ibiza-closing-parties-guide',g:['house','closing'],n:'Glitterbox closing',v:'Amnesia · Friday',p:'House and disco with Danny Tenaglia in 2026. Fun, less underground.'}
+];
+const BOATS=[
+ {id:'b1',u:'https://ticketmarketibiza.com/?p=19820',n:'Lady Virginia, DJ boat',v:'4 hrs · midday or sunset · up to 15',p:'€2,200 all in. Pro DJ gear add-on €300 (+€500 refundable deposit). Bring a Pioneer-compatible USB and headphones.',m:'via TicketMarketIbiza'},
+ {id:'b2',u:'https://www.samboat.com/boat-rental/ibiza-town/catamaran/43515',n:'Ibiza Town catamaran, bring your own DJ',v:'Full or half day',p:'Operator allows guests to bring their own DJ; pro music equipment €400 (€450 for 8+ hrs). Menus and BBQ extra.',m:'SamBoat listing 43515'},
+ {id:'b3',u:'https://ticketmarketibiza.com/?p=20450',n:'Saxdor 320 "IrisBlue"',v:'Full day · up to 8 + captain',p:'€1,600 with fuel, SUP and snorkel. Routes to Formentera and Es Vedrà or the west coast coves. No DJ setup listed, so ask.',m:'from San Antonio'},
+ {id:'b4',u:'https://www.clickandboat.com/en/activities/ibiza/a-perfect-day-in-ibiza-swim-sunbathe-enjoy-the-sea-18832',n:'Day catamaran for 10 to 12',v:'8 hrs · skipper',p:'Sound system, paddleboard, snorkel gear, swim stops; several Click&Boat listings out of Ibiza Town marinas. Good chill-day boat.',m:'Click&Boat'},
+ {id:'b5',u:'https://www.ibiza-spotlight.com/boat-charters/groups',n:'Formentera + Ses Illetes day',v:'Boat or ferry',p:'The classic Ibiza day out: white sand, turquoise water. Do it on a charter day or by ferry from Ibiza Town or Santa Eulalia.',m:'Water day'},
+ {id:'b6',u:'https://ticketmarketibiza.com/?p=20450',n:'Es Vedrà and west coast coves',v:'Sunset run',p:'Cala Bassa, Cala Conta, Es Vedrà at golden hour. Pairs well with your own sunset set on deck.',m:'Water day'}
+];
+const AREAS=[
+ ['Ibiza Town / Talamanca','Walkable old town and marina, Pacha and Chinois close, Hï and Ushuaïa about 10 min by taxi.'],
+ ['Playa d\'en Bossa','Right on the club strip. Loud, convenient, near the airport.'],
+ ['San Antonio','Sunsets, cheaper rooms, 528 Ibiza nearby; boats to Cala Bassa and Cala Conta.'],
+ ['Santa Eulalia','Quieter east coast, palm promenade, boats to Formentera.'],
+ ['Sant Josep countryside','Private villas with pools; need taxis or a rental car.']
+];
+const STAYS=[
+ {id:'s1',u:'https://www.airbnb.com/rooms/12185490',n:'Villa Suki (Sant Josep)',v:'Villa · sleeps 8 · 4 bed, private pool',p:'About 5 min drive to Playa d\'en Bossa, Ibiza Town and the airport. Rated 4.8 on 123 Airbnb reviews.',m:'Best fit for club nights'},
+ {id:'s2',u:'https://vrbo.com/en-gb/p6033921',n:'Villa near Ibiza Town (Vrbo)',v:'Villa · sleeps 8 · 4 bed, pool',p:'About 8 min to the port and 10 min to Bossa beach. Several similar listings; good for one shared base.',m:'Ibiza Town side'},
+ {id:'s3',u:'https://www.expedia.com/cn/Sant-Josep-De-Sa-Talaia-Hotels-Villa-Carvi-Fantastic-Location-Wifi-Amazing-Pool-Walk-To-Amenities.h33591128.Hotel-Information',n:'Villa Carvi (near San Antonio)',v:'Villa · sleeps 10 to 12 · 5 bed',p:'Room to grow if the group hits 8+. Was listed from about $1,469/night in Oct 2025, which splits to roughly $150 to $185 each.',m:'Big group option'},
+ {id:'s4',u:'https://www.pikesibiza.com/hotel',n:'Pikes Ibiza (San Antonio)',v:'Adults-only boutique hotel · 26 rooms',p:'Legendary music hotel with pool, restaurant and parties. Rooms listed from €209/night.',m:'Hotel with history'},
+ {id:'s5',u:'https://expedia.co.uk/Sant-Antoni-de-Portmany-hotels-Hostal-La-Torre.h11769115.Hotel-information',n:'Hostal La Torre (San Antonio bay)',v:'Small waterfront hotel',p:'Sunset terrace, garden, restaurant, quiet. Off-season rates from about $83; September will be higher.',m:'Sunset + budget'},
+ {id:'s6',u:'https://www.ibizarocks.com/?p=65367',n:'Ibiza Rocks Hotel (San Antonio)',v:'Party hotel · up to 3 per room',p:'September 2026 nights from €51 per person. Loud and mainstream by day, but cheap and central.',m:'Budget pick'}
+];
+
+const state={me:null,myName:'',mine:{dates:{},likes:{},note:'',dateNotes:{}},all:{},names:{},live:false};
+let saveT=null;
+const CFG=window.IBIZA_CONFIG||{};
+const CFG_OK=!!(CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase&&String(CFG.supabaseUrl).startsWith('https://'));
+
+
+const peopleFor=(fn)=>Object.entries(state.all).filter(([id,r])=>fn(r||{})).map(([id])=>id);
+const nm=id=>id===state.me?'You':(state.names[id]||'Someone');
+const nameList=ids=>ids.map(nm).join(', ');
+
+function renderWins(){
+ const ae=document.activeElement,fid=ae&&ae.dataset&&ae.dataset.c,ss=fid?ae.selectionStart:0,se=fid?ae.selectionEnd:0;
+ const total=Math.max(1,Object.keys(state.all).length);
+ document.getElementById('wins').innerHTML=WINS.map(w=>{
+  const v=state.mine.dates[w.id]||'';
+  const y=peopleFor(r=>(r.dates||{})[w.id]==='yes'),m=peopleFor(r=>(r.dates||{})[w.id]==='maybe');
+  const tags=w.t.filter(x=>x!=='hot').map(x=>`<span class="tag${w.t.includes('hot')?' hot':''}">${esc(x)}</span>`).join('');
+  return `<article class="win"><div><div class="d">${esc(w.d)}, 2027</div><div style="margin-top:6px">${tags}</div></div>
+   <div style="font-size:15px">${esc(w.on)}</div>
+   <div class="vote" role="group" aria-label="Your vote for ${esc(w.d)}">${['yes','maybe','no'].map(k=>`<button data-w="${w.id}" data-v="${k}" aria-pressed="${v===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+   <div class="bar" aria-hidden="true"><i class="y" style="width:${y.length/total*100}%"></i><i class="m" style="width:${m.length/total*100}%"></i></div>
+   <div class="names">${y.length?'Yes: '+esc(nameList(y)):''}${y.length&&m.length?' · ':''}${m.length?'Maybe: '+esc(nameList(m)):''}${!y.length&&!m.length?'No votes yet':''}</div>
+   <div class="cmts">${Object.entries(state.all).filter(([id,r])=>id!==state.me&&r&&r.dateNotes&&r.dateNotes[w.id]).map(([id,r])=>`<p><b>${esc(nm(id))}:</b> ${esc(String(r.dateNotes[w.id]).slice(0,280))}</p>`).join('')}</div>
+   <label class="small" for="c-${w.id}">Your comment on these dates</label>
+   <input class="cin" id="c-${w.id}" data-c="${w.id}" maxlength="280" placeholder="e.g. Can only do Thu–Mon, cheap flights here…" value="${esc((state.mine.dateNotes||{})[w.id]||'')}"></article>`}).join('');
+ if(fid){const el=document.getElementById('c-'+fid);if(el){el.focus();try{el.setSelectionRange(ss,se)}catch(_){}}}
+}
+function cards(list,el,filter){
+ document.getElementById(el).innerHTML=list.filter(filter||(()=>true)).map(x=>{
+  const on=!!state.mine.likes[x.id],who=peopleFor(r=>(r.likes||{})[x.id]);
+  return `<article class="item"><div><h3>${x.u&&x.u.startsWith('https://')?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`:esc(x.n)}</h3><div class="meta">${esc(x.v)}</div><p>${esc(x.p)}</p>${x.m?`<div class="meta" style="margin-top:4px">${esc(x.m)}</div>`:''}</div>
+  <button class="heart" data-like="${x.id}" aria-pressed="${on}" aria-label="Heart ${esc(x.n)}">♥ ${who.length||''}</button>
+  <div class="who-likes">${who.length?esc(nameList(who)):''}</div></article>`}).join('');
+}
+let genre='all';
+function renderAll(){
+ renderWins();
+ cards(EVENTS,'events',e=>genre==='all'||e.g.includes(genre));
+ cards(BOATS,'boatList');cards(STAYS,'stayList');
+ renderTally();renderWho();
+}
+function top(list,n){return list.map(x=>({x,c:peopleFor(r=>(r.likes||{})[x.id]).length})).filter(o=>o.c).sort((a,b)=>b.c-a.c).slice(0,n)}
+function renderTally(){
+ const ws=WINS.map(w=>({w,s:peopleFor(r=>(r.dates||{})[w.id]==='yes').length*2+peopleFor(r=>(r.dates||{})[w.id]==='maybe').length})).sort((a,b)=>b.s-a.s);
+ const block=(t,items)=>`<div class="tcard"><h3>${t}</h3>${items.length?`<ol>${items.join('')}</ol>`:'<p class="small">Nothing yet</p>'}</div>`;
+ document.getElementById('tallyBox').innerHTML=
+  block('Dates',ws.filter(o=>o.s).slice(0,3).map(o=>`<li>${esc(o.w.d)} <span class="small">(${o.s} pts)</span></li>`))+
+  block('Club nights',top(EVENTS,4).map(o=>`<li>${esc(o.x.n)} <span class="small">♥ ${o.c}</span></li>`))+
+  block('Boats & water',top(BOATS,3).map(o=>`<li>${esc(o.x.n)} <span class="small">♥ ${o.c}</span></li>`))+
+  block('Stays',top(STAYS,3).map(o=>`<li>${esc(o.x.n)} <span class="small">♥ ${o.c}</span></li>`));
+ const notes=Object.entries(state.all).filter(([id,r])=>id!==state.me&&r&&r.note);
+ document.getElementById('notes').innerHTML=notes.map(([id,r])=>`<p><b>${esc(nm(id))}:</b> ${esc(r.note)}</p>`).join('');
+}
+function renderWho(){
+ const ids=Object.keys(state.all);
+ document.getElementById('voters').innerHTML=ids.map(id=>`<span class="chip">${esc(nm(id))}</span>`).join('');
+ const s=document.getElementById('status');
+ if(!state.live){s.textContent=CFG_OK?'Connecting to the shared board…':'Shared voting is not set up yet (missing config.js). Your picks stay on this screen.';return}
+ s.textContent=!state.myName?'Add your name to start voting. No account needed.':(ids.length?`${ids.length} ${ids.length===1?'person has':'people have'} voted. Changes save automatically.`:'Be the first to vote. Changes save automatically.');
+ const cl=document.getElementById('claim');
+ const others=ids.filter(id=>id!==state.me&&state.names[id]);
+ cl.hidden=!others.length;
+ cl.innerHTML='<option value="">Voted on another device?</option>'+others.map(id=>`<option value="${esc(id)}">I'm ${esc(state.names[id])}</option>`).join('');
+}
+let seq=0;
+function save(){
+ state.all[state.me]=JSON.parse(JSON.stringify(state.mine));
+ renderAll();
+ if(!state.live)return;
+ if(!state.myName){const n=document.getElementById('nameIn');n.focus();document.getElementById('status').textContent='Add your name first so your vote saves.';return}
+ clearTimeout(saveT);const my=++seq;
+ saveT=setTimeout(async()=>{
+  const m=state.mine;
+  const {error}=await sb.from('votes').upsert({id:state.me,name:state.myName,dates:m.dates,likes:m.likes,date_notes:m.dateNotes||{},note:m.note||'',updated_at:new Date().toISOString()});
+  if(error)document.getElementById('status').textContent='Could not save just now. Check your connection and try again.';
+  if(my===seq)saveT=null;
+ },500);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.w){const cur=state.mine.dates[b.dataset.w];state.mine.dates[b.dataset.w]=cur===b.dataset.v?'':b.dataset.v;save()}
+ else if(b.dataset.like){const k=b.dataset.like;if(state.mine.likes[k])delete state.mine.likes[k];else state.mine.likes[k]=true;save()}
+ else if(b.dataset.g){genre=b.dataset.g;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards(EVENTS,'events',ev=>genre==='all'||ev.g.includes(genre))}
+});
+const noteEl=document.getElementById('note');
+document.getElementById('wins').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;state.mine.dateNotes=state.mine.dateNotes||{};const v=e.target.value.slice(0,280);if(v)state.mine.dateNotes[k]=v;else delete state.mine.dateNotes[k];save()});
+noteEl.addEventListener('input',()=>{state.mine.note=noteEl.value.slice(0,500);save()});
+document.getElementById('areas').innerHTML=AREAS.map(a=>`<div class="area"><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></div>`).join('');
+
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+const newId=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+Date.now().toString(36)+Math.random().toString(36).slice(2);
+state.me=LS.get('ibz_id')||newId();LS.set('ibz_id',state.me);
+state.myName=LS.get('ibz_name')||'';
+const nameIn=document.getElementById('nameIn');nameIn.value=state.myName;
+document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const v=nameIn.value.trim().slice(0,40);if(!v)return;state.myName=v;LS.set('ibz_name',v);state.names[state.me]=v;save()});
+document.getElementById('claim').addEventListener('change',e=>{
+ const id=e.target.value;if(!id||!state.all[id])return;
+ state.me=id;LS.set('ibz_id',id);state.myName=state.names[id]||'';LS.set('ibz_name',state.myName);nameIn.value=state.myName;
+ state.mine=JSON.parse(JSON.stringify(state.all[id]));noteEl.value=state.mine.note||'';renderAll();
+});
+renderAll();
+
+let sb=null;
+async function load(){
+ const {data,error}=await sb.from('votes').select('id,name,dates,likes,date_notes,note');
+ if(error){document.getElementById('status').textContent='Could not load votes right now. Retrying…';return}
+ const all={};
+ for(const r of data||[]){if(!r||!r.id)continue;all[r.id]={dates:r.dates||{},likes:r.likes||{},note:String(r.note||''),dateNotes:(r.date_notes&&typeof r.date_notes==='object')?r.date_notes:{}};state.names[r.id]=String(r.name||'')}
+ if(all[state.me]&&!saveT){state.mine=all[state.me];noteEl.value=state.mine.note||''}
+ if(saveT||!all[state.me]&&Object.keys(state.mine.dates).length)all[state.me]=state.mine;
+ state.all=all;state.live=true;renderAll();
+}
+if(CFG_OK){
+ sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
+ state.live=true;load();
+ try{sb.channel('votes-live').on('postgres_changes',{event:'*',schema:'public',table:'votes'},()=>load()).subscribe()}catch(_){}
+ setInterval(load,20000);
+}else{renderWho()}
+}
+</script>
+</body></html>
