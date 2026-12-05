@@ -50,7 +50,7 @@ section[id]{scroll-margin-top:60px}
 .pin{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 .mapkey{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .mapkey button{min-height:44px;padding:0 14px;border:1px solid var(--text);background:transparent;color:var(--text);font-weight:600;display:inline-flex;align-items:center;gap:8px}
-.mapkey button[aria-pressed=false]{opacity:.45}
+.mapkey button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
 .mapkey i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .leaflet-popup-content{font-family:Inter,sans-serif;color:#111;margin:10px 14px}.leaflet-popup-content b{display:block;margin-bottom:2px}.leaflet-popup-content a{color:#0b5fb0}
 .mapfail{padding:24px;color:var(--text)}
@@ -214,9 +214,9 @@ section[id]{scroll-margin-top:60px}
 <section class="band" id="map"><div class="wrap">
   <h2>Map of the island</h2>
   <p class="lede">Where the clubs, beaches, viewpoints and stay areas sit relative to each other. Tap a pin for a link to Google Maps. Pins are approximate, so use the Google Maps link for exact directions.</p>
-  <div class="mapkey" id="mapKey" role="group" aria-label="Show or hide map pins"></div>
+  <div class="mapkey" id="mapKey" role="group" aria-label="Filter map pins"></div>
   <div id="mapBox" role="region" aria-label="Map of Ibiza"></div>
-  <p class="small" style="margin-top:12px">Map data from OpenStreetMap contributors. Stay pins mark areas, not specific listings. Ibiza is small: Ibiza Town to San Antonio is about 15 km, and the airport is about 10 minutes from Playa d'en Bossa.</p>
+  <p class="small" style="margin-top:12px">Map data from OpenStreetMap contributors. Square pins are the stay options from the list above. Airbnb hides exact addresses, so those positions are approximate; the three area pins show general zones. Ibiza is small: Ibiza Town to San Antonio is about 15 km, and the airport is about 10 minutes from Playa d'en Bossa.</p>
 </div></section>
 
 <section class="band soon" id="plan"><div class="wrap">
@@ -394,7 +394,7 @@ function renderWins(){
 function cards(list,el,filter,limit){
  document.getElementById(el).innerHTML=list.filter(filter||(()=>true)).slice(0,limit||9999).map(x=>{
   const on=!!state.mine.likes[x.id],who=peopleFor(r=>(r.likes||{})[x.id]);
-  return `<article class="item"><div><h3>${x.u&&x.u.startsWith('https://')?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`:esc(x.n)}</h3><div class="meta">${esc(x.v)}</div><p>${esc(x.p)}</p>${x.m?`<div class="meta" style="margin-top:4px">${esc(x.m)}</div>`:''}${x.sub&&x.o===state.me?`<div><button type="button" class="del" data-del="${esc(x.id)}">Remove my suggestion</button></div>`:''}</div>
+  return `<article class="item"><div><h3>${x.u&&x.u.startsWith('https://')?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`:esc(x.n)}</h3><div class="meta">${esc(x.v)}</div><p>${esc(x.p)}</p>${x.m?`<div class="meta" style="margin-top:4px">${esc(x.m)}</div>`:''}${PINBY[x.id]?`<div><button type="button" class="del" data-pin="${esc(PINBY[x.id])}">\u{1F4CD} View on map</button></div>`:''}${x.sub&&x.o===state.me?`<div><button type="button" class="del" data-del="${esc(x.id)}">Remove my suggestion</button></div>`:''}</div>
   <button class="heart" data-like="${x.id}" aria-pressed="${on}" aria-label="Heart ${esc(x.n)}">♥ ${who.length||''}</button>
   <div class="who-likes">${who.length?esc(nameList(who)):''}</div></article>`}).join('');
 }
@@ -531,6 +531,7 @@ const ARTISTS=[
 ];
 const ARTIST_G={"r1": ["house", "bass"], "r2": ["house", "bass"], "r3": ["house", "techno", "bass"], "r4": ["house", "bass"], "r5": ["house", "bass"], "r6": ["house", "techno"], "r7": ["house", "bass"], "r8": ["house", "bass"], "r9": ["house", "bass"], "r10": ["bass"]};
 ARTISTS.forEach(a=>EVENTS.push(Object.assign({},a,{g:ARTIST_G[a.id].concat("artist"),v:"Artist to watch \u00b7 "+a.v})));
+const PINBY={s1:'Villa Suki (Airbnb)',s7:'Villa Mika (Airbnb)',s3:'Villa Carvi',s4:'Pikes Ibiza',s5:'Hostal La Torre',s8:'Contemporary Luxe (Airbnb)',e1:'DC10',e2:'Amnesia',e3:'Amnesia',e5:'528 Ibiza',e6:'528 Ibiza',e8:'[UNVRS]',e9:'Pacha',e10:'Hï Ibiza',e11:'Amnesia',e12:'Amnesia',a1:'Cala Comte',a2:'Ses Salines beach',a3:'Cala Comte',a4:'Ibiza Town (Dalt Vila)',a5:'Torre des Savinar (Es Vedrà viewpoint)',a8:'Cala Bassa',a9:'Cala Benirràs',a10:'Playa d\'en Bossa beach',a12:'Ses Salines beach',a15:'Café Mambo (Sunset Strip)',a18:'Cala d\'Hort',a23:'Cala Tarida',a25:'Playa d\'en Bossa beach',a26:'Es Cavallet beach'};
 const BASE_EVENTS=EVENTS.slice(),BASE_STAYS=STAYS.slice();let SUBS=[];
 function applySubs(){EVENTS.length=0;EVENTS.push(...BASE_EVENTS);STAYS.length=0;STAYS.push(...BASE_STAYS);
  SUBS.forEach(x=>{if(x.k==='artist')EVENTS.push({id:x.id,u:x.u,g:['artist'],n:x.n,v:'Artist to watch \u00b7 Suggested by '+x.by,p:'',sub:true,o:x.o});else STAYS.push({id:x.id,u:x.u,n:x.n,v:'Suggested by '+x.by,p:'',sub:true,o:x.o})})}
@@ -588,6 +589,7 @@ if(CFG_OK){
 }else{renderWho()}
 /* ---------- suggestions ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pin){if(window.focusPin)window.focusPin(b.dataset.pin);return}
  if(b.dataset.open){if(!state.myName||!state.live){const st=document.getElementById('status');st.textContent='Add your name at the top first, then you can suggest things.';const n=document.getElementById('nameIn');n.scrollIntoView({block:'center'});n.focus();return}
   const f=b.parentElement.querySelector('.sform');f.hidden=false;f.querySelector('input').focus()}
  else if(b.hasAttribute('data-cancel')){b.closest('.sform').hidden=true}
@@ -608,23 +610,35 @@ document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.
 }
 
 /* ---------- map ---------- */
-const MAPCATS={club:['Clubs and venues','#ff5ea8'],day:['Beaches and views','#ffb347'],stay:['Stay areas','#5ec8ff'],hub:['Airport and towns','#b6f08a']};
+const MAPCATS={club:['Clubs and venues','#ff5ea8'],day:['Beaches and views','#ffb347'],stay:['Stays and stay areas','#5ec8ff'],hub:['Airport and towns','#b6f08a']};
 const PINS=[
  {c:'club',n:'Pacha',a:38.9184,o:1.4433,t:'Ibiza Town, marina side'},
  {c:'club',n:'Ushuaïa Ibiza',a:38.8843,o:1.4028,t:'Playa d\'en Bossa, open-air daytime shows'},
- {c:'club',n:'Hï Ibiza',a:38.8861,o:1.4031,t:'Playa d\'en Bossa, on the former Space site'},
+ {c:'club',n:'Hï Ibiza',a:38.8861,o:1.4031,t:'Playa d\'en Bossa, on the former Space site (approximate, steps from Ushuaïa)'},
  {c:'club',n:'DC10',a:38.8800,o:1.3917,t:'Next to the airport runway, Circoloco Mondays'},
  {c:'club',n:'Amnesia',a:38.9478,o:1.4081,t:'San Rafael'},
- {c:'club',n:'[UNVRS]',a:38.9547,o:1.4048,t:'San Rafael, former Privilege site'},
+ {c:'club',n:'[UNVRS]',a:38.9547,o:1.4048,t:'San Rafael, former Privilege site (approximate, under 1 km from Amnesia)'},
  {c:'club',n:'528 Ibiza',a:38.9550,o:1.3350,t:'Benimussa hills above San Antonio (approximate)'},
  {c:'day',n:'Cala Comte',a:38.9625,o:1.2203,t:'West coast beach, sunset spot'},
- {c:'day',n:'Torre des Savinar (Es Vedrà viewpoint)',a:38.8660,o:1.2320,t:'Clifftop view of Es Vedrà (approximate)'},
+ {c:'day',n:'Torre des Savinar (Es Vedrà viewpoint)',a:38.8742,o:1.2284,t:'Clifftop watchtower with views of Es Vedrà'},
  {c:'day',n:'Ses Salines beach',a:38.8420,o:1.3858,t:'South coast, beach clubs and dunes'},
  {c:'day',n:'Playa d\'en Bossa beach',a:38.8838,o:1.4059,t:'Longest beach on the island'},
+ {c:'day',n:'Cala Bassa',a:38.96778,o:1.23972,t:'West coast beach near Sant Antoni, calm water'},
+ {c:'day',n:'Cala Benirràs',a:39.08972,o:1.45389,t:'North coast cove, Sunday sunset drummers'},
+ {c:'day',n:'Cala d\'Hort',a:38.89028,o:1.22417,t:'South-west cove facing Es Vedrà'},
+ {c:'day',n:'Cala Tarida',a:38.93972,o:1.23611,t:'West coast beach, good for sunsets'},
+ {c:'day',n:'Es Cavallet beach',a:38.8449,o:1.4022,t:'South coast dunes beach, El Chiringuito is here'},
+ {c:'day',n:'Café Mambo (Sunset Strip)',a:38.981171,o:1.296054,t:'San Antonio Sunset Strip, Café del Mar is right next door'},
+ {c:'stay',sq:1,n:'Villa Suki (Airbnb)',a:38.8930,o:1.3830,t:'Villa for 8 on the Ibiza Town to Sant Josep road, about 3 km from Playa d\'en Bossa and the airport. Approximate pin, Airbnb hides the exact address.',u:'https://www.airbnb.com/rooms/12185490',nog:1},
+ {c:'stay',sq:1,n:'Villa Mika (Airbnb)',a:38.8970,o:1.3980,t:'Villa for 8, about 5 minutes by car to Playa d\'en Bossa, Ibiza Town and the airport. Approximate pin, Airbnb hides the exact address.',u:'https://www.airbnb.com/rooms/11134234',nog:1},
+ {c:'stay',sq:1,n:'Villa Carvi',a:38.9760,o:1.2980,t:'Villa near San Antonio Bay, about 5 minutes on foot to the bay. Approximate pin.',u:'https://www.expedia.com/cn/Sant-Josep-De-Sa-Talaia-Hotels-Villa-Carvi-Fantastic-Location-Wifi-Amazing-Pool-Walk-To-Amenities.h33591128.Hotel-Information',nog:1},
+ {c:'stay',sq:1,n:'Pikes Ibiza',a:38.9914,o:1.3201,t:'Countryside finca hotel just northeast of San Antonio',u:'https://www.pikesibiza.com/hotel'},
+ {c:'stay',sq:1,n:'Hostal La Torre',a:38.9979,o:1.2861,t:'Small waterfront hotel at Cap Negret, San Antonio bay',u:'https://expedia.co.uk/Sant-Antoni-de-Portmany-hotels-Hostal-La-Torre.h11769115.Hotel-information'},
+ {c:'stay',sq:1,n:'Contemporary Luxe (Airbnb)',a:38.9610,o:1.2235,t:'Modern villa for 8, about 500 m from Cala Comte. Approximate pin, Airbnb hides the exact address.',u:'https://www.airbnb.com/rooms/24231570',nog:1},
  {c:'stay',n:'Stay area: Ibiza Town and Playa d\'en Bossa',a:38.9000,o:1.4150,t:'Central base, short taxi to most clubs (approximate)'},
  {c:'stay',n:'Stay area: San Antonio',a:38.9808,o:1.3006,t:'Sunsets and lower prices'},
  {c:'stay',n:'Stay area: Santa Eulalia',a:38.9847,o:1.5334,t:'Calmer, east coast'},
- {c:'hub',n:'Ibiza Airport (IBZ)',a:38.8728,o:1.3758,t:'Arrivals'},
+ {c:'hub',n:'Ibiza Airport (IBZ)',a:38.8729,o:1.3731,t:'Arrivals'},
  {c:'hub',n:'Ibiza Town (Dalt Vila)',a:38.9067,o:1.4370,t:'Old town and port (approximate)'}
 ];
 function initMap(){
@@ -633,19 +647,28 @@ function initMap(){
  if(typeof L==='undefined'){box.innerHTML='<p class="mapfail">The map could not load. The pins are still listed in the sections above.</p>';return}
  const map=L.map(box,{scrollWheelZoom:false}).setView([38.94,1.42],10);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
- const layers={};
- Object.keys(MAPCATS).forEach(k=>{layers[k]=L.layerGroup().addTo(map);
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','true');
-  b.innerHTML='<i style="background:'+MAPCATS[k][1]+'"></i>'+MAPCATS[k][0];
-  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?layers[k].addTo(map):map.removeLayer(layers[k])};
-  key.appendChild(b)});
+ const layers={},reg={},keyBtn={};
+ Object.keys(MAPCATS).forEach(k=>{layers[k]=L.layerGroup().addTo(map)});
+ const cats=Object.keys(MAPCATS);let sel=new Set(cats);
+ const render=()=>{const all=sel.size===cats.length;cats.forEach(k=>{sel.has(k)?layers[k].addTo(map):map.removeLayer(layers[k])});
+  keyBtn.all.setAttribute('aria-pressed',all);cats.forEach(k=>keyBtn[k].setAttribute('aria-pressed',!all&&sel.has(k)))};
+ const setSel=v=>{sel=v==='all'?new Set(cats):new Set([v]);render()};
+ const toggle=k=>{if(sel.size===cats.length)sel=new Set([k]);else{sel.has(k)?sel.delete(k):sel.add(k);if(!sel.size)sel=new Set(cats)}render()};
+ [['all','All']].concat(cats.map(k=>[k,MAPCATS[k][0]])).forEach(([k,label])=>{
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',k==='all');
+  b.innerHTML=(k==='all'?'':'<i style="background:'+MAPCATS[k][1]+'"></i>')+label;
+  b.onclick=()=>k==='all'?setSel('all'):toggle(k);keyBtn[k]=b;key.appendChild(b)});
  PINS.forEach(p=>{
-  const icon=L.divIcon({className:'',html:'<div class="pin" style="background:'+MAPCATS[p.c][1]+'"></div>',iconSize:[16,16],iconAnchor:[8,8]});
+  const icon=L.divIcon({className:'',html:'<div class="pin" style="background:'+MAPCATS[p.c][1]+(p.sq?';border-radius:3px':'')+'"></div>',iconSize:[16,16],iconAnchor:[8,8]});
   const q='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n.replace(/^Stay area: /,'')+' Ibiza');
   const d=document.createElement('div');const bb=document.createElement('b');bb.textContent=p.n;d.appendChild(bb);
   d.appendChild(document.createTextNode(p.t));d.appendChild(document.createElement('br'));
-  const l=document.createElement('a');l.href=q;l.target='_blank';l.rel='noopener';l.textContent='Open in Google Maps';d.appendChild(l);
-  L.marker([p.a,p.o],{icon,title:p.n,alt:p.n}).bindPopup(d).addTo(layers[p.c])});
+  if(p.u){const v=document.createElement('a');v.href=p.u;v.target='_blank';v.rel='noopener';v.textContent='View listing';d.appendChild(v);if(!p.nog)d.appendChild(document.createTextNode(' · '))}
+  if(!p.nog){const l=document.createElement('a');l.href=q;l.target='_blank';l.rel='noopener';l.textContent='Open in Google Maps';d.appendChild(l)}
+  const mk=L.marker([p.a,p.o],{icon,title:p.n,alt:p.n}).bindPopup(d).addTo(layers[p.c]);reg[p.n]=[mk,p.c]});
+ window.focusPin=name=>{const r=reg[name];if(!r)return;const[mk,c]=r;if(!map.hasLayer(layers[c]))setSel('all');
+  document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>{map.invalidateSize();map.setView(mk.getLatLng(),Math.max(map.getZoom(),12),{animate:true});mk.openPopup()},450)};
  map.on('focus',()=>map.scrollWheelZoom.enable());map.on('blur',()=>map.scrollWheelZoom.disable());
  setTimeout(()=>map.invalidateSize(),300);
 }
