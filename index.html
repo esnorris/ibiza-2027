@@ -64,7 +64,7 @@ section[id]{scroll-margin-top:60px}
 @keyframes stkpop{0%{transform:rotate(var(--rot)) scale(0);opacity:0}60%{transform:rotate(calc(var(--rot) + 10deg)) scale(1.2);opacity:1}100%{transform:rotate(var(--rot)) scale(1)}}
 #stkToast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:70;display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--acc);color:var(--text);padding:8px 16px 8px 8px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 #stkToast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#stkToast button{margin-left:6px;min-height:36px;padding:0 12px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;font-size:13px}#stkToast img{height:44px;width:auto}
-.stkcount{display:inline-block;margin-top:8px}
+.stkcount{display:inline-block;margin-top:8px}.stkclear{min-height:44px;margin:6px 0 0;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:13px}.srcs{margin-top:14px}.stkclear:hover{color:var(--text);border-color:var(--mute)}
 .cfi{position:fixed;width:8px;height:12px;z-index:60;pointer-events:none;border-radius:1px}
 @media(max-width:700px){.stk{width:calc(var(--w)*.62)!important;top:calc(var(--w)*-.26);right:calc(var(--r) + 2%)}}
 </style>
@@ -271,8 +271,8 @@ section[id]{scroll-margin-top:60px}
   </div>
 </div></section>
 
-<footer class="band small" style="border-top:1px solid var(--line)"><div class="wrap">Anyone with this link can vote, so keep it in the group chat.<br><span class="stkcount" id="stkCount"></span> 
-Event info from 2026 listings on Resident Advisor, Ibiza Spotlight, ticketsibiza.com, DJ Mag, Ibiza Rocks and venue sites. Boat details from TicketMarketIbiza, SamBoat and Click&amp;Boat listings. Daytime ideas from Ibiza Spotlight, Spain.info, Komoot, Civitatis, Clubtickets, Barcelo and venue sites. Stays from Airbnb, Vrbo, Expedia and hotel sites. Event dates and prices last checked Dec 4, 2026. Check every price and date before booking.
+<footer class="band small" style="border-top:1px solid var(--line)"><div class="wrap">Anyone with this link can vote, so keep it in the group chat.<br><span class="stkcount" id="stkCount"></span> <button type="button" id="stkClear" class="stkclear">Clear stickers</button>
+<div class="srcs">Event info from 2026 listings on Resident Advisor, Ibiza Spotlight, ticketsibiza.com, DJ Mag, Ibiza Rocks and venue sites. Boat details from TicketMarketIbiza, SamBoat and Click&amp;Boat listings. Daytime ideas from Ibiza Spotlight, Spain.info, Komoot, Civitatis, Clubtickets, Barcelo and venue sites. Stays from Airbnb, Vrbo, Expedia and hotel sites. Event dates and prices last checked Dec 4, 2026. Check every price and date before booking.</div>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -714,6 +714,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(isNew&&!quiet)toast(k);
  }
  found.forEach(function(k){reveal(k,true)});count();
+ document.getElementById('stkClear').addEventListener('click',function(){
+  found=[];save();votes=0;taps=new WeakMap();
+  document.querySelectorAll('.stk.found').forEach(function(el){el.classList.remove('found','wig')});
+  var t=document.getElementById('stkToast');if(t)t.classList.remove('on');
+  count();
+ });
  var votes=0;
  function hit(e,sel){return e.target.closest&&e.target.closest(sel)}
  document.addEventListener('click',function(e){
@@ -728,7 +734,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  });
  document.addEventListener('submit',function(e){if(e.target&&e.target.id==='nameForm')reveal('a')});   // save your name
  var f=document.querySelector('footer');   // reach the footer
- if('IntersectionObserver' in window&&f){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){reveal('g');io.disconnect()}})},{threshold:.6});io.observe(f)}
+ if('IntersectionObserver' in window&&f){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)reveal('g')})},{threshold:.6});io.observe(f)}
  function burst(el){
   if(reduce)return;
   var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
