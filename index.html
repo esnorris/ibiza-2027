@@ -103,7 +103,7 @@ section[id]{scroll-margin-top:60px}
 
 <style>
 .intro{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding:28px max(5vw,16px);border-bottom:1px solid var(--line)}
-.intro p{margin:0;max-width:560px;color:var(--mute)}
+.intro>div:first-child{flex:1 1 420px;min-width:0}.intro p{margin:0;max-width:none;color:var(--mute)}
 #status{font-weight:500;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chip{border:1px solid var(--line);padding:3px 10px;font-size:14px}
 .nameform{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.nameform label{font-weight:600}
 .nameform input,.nameform select{min-height:44px;border:1px solid var(--text);background:rgba(14,18,32,.35);color:var(--text);padding:0 14px;width:220px;max-width:100%;border-radius:0}.nameform select{width:auto}
@@ -150,7 +150,7 @@ section[id]{scroll-margin-top:60px}
 .area{background:var(--surf);border:1px solid var(--line);padding:14px 16px}.area h3{font-size:20px;margin-bottom:4px}.area p{margin:0;font-size:14px;color:var(--mute)}
 .tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .tcard{background:var(--surf);border:1px solid var(--line);padding:18px}.tcard h3{font-size:22px}.tcard ol{margin:8px 0 0;padding-left:20px}.tcard li{margin:4px 0}
-.how{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:14px;max-width:560px}.how li{margin:2px 0}
+.how{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:14px;max-width:none}.how li{margin:2px 0}
 .soon .soonbody{opacity:.4;filter:grayscale(1);user-select:none}
 .panel{background:var(--surf);border:1px solid var(--line);padding:20px;margin-top:16px}
 .panel h3{font-size:24px;margin-bottom:8px}
