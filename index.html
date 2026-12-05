@@ -37,6 +37,14 @@ section[id]{scroll-margin-top:60px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
+.sugg{margin-top:16px}.sform{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.sform input{min-height:44px;border:1px solid var(--text);background:rgba(14,18,32,.35);color:var(--text);padding:0 14px;border-radius:0;flex:1 1 220px;min-width:0}
+.sform button{min-height:44px;padding:0 16px;border:1px solid var(--text);background:transparent;color:var(--text);font-weight:600}
+.sform button[type=submit]{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.sform[hidden]{display:none}.sfmsg{flex:1 1 100%;margin:0}
+.del{margin-top:8px;min-height:36px;padding:0 12px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:13px}
+</style>
+<style>
 #mapBox{height:min(62vh,520px);min-height:340px;border:1px solid var(--line);background:#0c1424}
 #mapBox .leaflet-tile{filter:brightness(.78) contrast(1.05) saturate(.8)}
 .pin{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
@@ -174,6 +182,8 @@ section[id]{scroll-margin-top:60px}
     <button data-g="all" aria-pressed="true">All</button><button data-g="house" aria-pressed="false">House</button><button data-g="techno" aria-pressed="false">Techno</button><button data-g="bass" aria-pressed="false">Bass / DnB</button><button data-g="closing" aria-pressed="false">Closing parties</button><button data-g="artist" aria-pressed="false">Artists to watch</button>
   </div>
   <div class="list" id="events"></div>
+  <div class="sugg"><button type="button" class="more" data-open="artist">+ Suggest an artist or party</button>
+    <form class="sform" data-kind="artist" hidden><input name="n" maxlength="80" placeholder="Artist or party name" aria-label="Name" required><input name="u" type="url" maxlength="400" placeholder="Link (https://...)" aria-label="Link" required><button type="submit">Add</button><button type="button" data-cancel>Cancel</button><p class="small sfmsg" role="status"></p></form></div>
 </div></section>
 
 <section class="band" id="daytime"><div class="wrap">
@@ -196,6 +206,8 @@ section[id]{scroll-margin-top:60px}
   <p class="lede">For this trip (chill days, a few big nights), a villa between Ibiza Town and Playa d'en Bossa is the sweet spot: DC10, Hï, [UNVRS] and Pacha are all a short taxi away. San Antonio wins on sunsets and price; Santa Eulalia on calm. More in <a href="https://www.ibiza-spotlight.com/magazine/2025/01/feature-ibiza-virgin-guide-where-stay-ibiza" target="_blank" rel="noopener">Ibiza Spotlight's area guide</a>.</p>
   <div class="areas" id="areas"></div>
   <div class="list" id="stayList"></div>
+  <div class="sugg"><button type="button" class="more" data-open="stay">+ Suggest a place to stay</button>
+    <form class="sform" data-kind="stay" hidden><input name="n" maxlength="80" placeholder="Hotel, villa or Airbnb name" aria-label="Name" required><input name="u" type="url" maxlength="400" placeholder="Link (https://...)" aria-label="Link" required><button type="submit">Add</button><button type="button" data-cancel>Cancel</button><p class="small sfmsg" role="status"></p></form></div>
   <p class="small" style="margin-top:12px">Budget assumption: about $150 to $250 per person per night. The Balearic tourist tax is about €2.20 per person per night (May to Oct) on top. Check minimum stays on villa listings.</p>
 </div></section>
 
@@ -334,11 +346,11 @@ const AREAS=[
 ];
 const STAYS=[
  {id:'s1',u:'https://www.airbnb.com/rooms/12185490',n:'Villa Suki (Sant Josep)',v:'Villa · sleeps 8 · 4 bed, private pool',p:'About 3 km to Playa d\'en Bossa and the airport, 5 km to Ibiza Town. Rated 4.79 on 131 Airbnb reviews.',m:'Best fit for club nights'},
- {id:'s2',u:'https://vrbo.com/en-gb/p6033921',n:'Ibiza villas on Vrbo',v:'Villas sleeping 8 to 12',p:'A page of Ibiza villa listings, several with 4 to 6 bedrooms and some with pools. Check each listing for pool and distance to town.',m:'Browse options'},
+ {id:'s7',u:'https://www.airbnb.com/rooms/11134234',n:'Villa Mika (Sant Josep)',v:'Villa · sleeps 8 · 4 bed, 3 en suite, private pool',p:'Fenced, tree-lined garden with BBQ and sun decks. About 5 minutes by car to Playa d\'en Bossa, Ibiza Town and the airport, so it works for club nights like Villa Suki.',m:'Closest match to Villa Suki'},
  {id:'s3',u:'https://www.expedia.com/cn/Sant-Josep-De-Sa-Talaia-Hotels-Villa-Carvi-Fantastic-Location-Wifi-Amazing-Pool-Walk-To-Amenities.h33591128.Hotel-Information',n:'Villa Carvi (near San Antonio)',v:'Villa · sleeps up to 8 listed, 10 to 11 in description · 5 bed',p:'Room to grow if the group is bigger. San Antonio Bay is about 5 minutes on foot. No nightly price shown, so check dates.',m:'Big group option'},
  {id:'s4',u:'https://www.pikesibiza.com/hotel',n:'Pikes Ibiza (San Antonio)',v:'Boutique hotel · 26 rooms and suites',p:'Legendary music hotel with a pool, restaurant and parties. Check the site for rates and availability.',m:'Hotel with history'},
  {id:'s5',u:'https://expedia.co.uk/Sant-Antoni-de-Portmany-hotels-Hostal-La-Torre.h11769115.Hotel-information',n:'Hostal La Torre (San Antonio bay)',v:'Small waterfront hotel',p:'Terrace, garden and on-site restaurant on the waterfront at Cap Negret. A December night for two showed from about £59; September will be higher.',m:'Sunset + budget'},
- {id:'s6',u:'https://ibizarocks.com/hotel',n:'Ibiza Rocks Hotel (San Antonio)',v:'Adults-only party hotel · 3-share rooms',p:'Ibiza Rocks lists September stays from about €61 per person per night on a 3-share (check 2027). Loud and mainstream by day, but cheap and central.',m:'Budget pick'}
+ {id:'s8',u:'https://www.airbnb.com/rooms/24231570',n:'Contemporary Luxe (near Cala Comte)',v:'Modern villa · sleeps 8 · 4 bed, saltwater pool, spa and gym',p:'Airbnb Luxe listing in a gated seafront community about 500 m from Cala Comte, with a Sonos system. West coast, so a longer taxi to the Playa d\'en Bossa clubs and the airport, but great for beach and sunset days.',m:'Design pick, sunset side'}
 ];
 
 const state={me:null,myName:'',mine:{dates:{},likes:{},note:'',dateNotes:{}},all:{},names:{},live:false};
@@ -382,7 +394,7 @@ function renderWins(){
 function cards(list,el,filter,limit){
  document.getElementById(el).innerHTML=list.filter(filter||(()=>true)).slice(0,limit||9999).map(x=>{
   const on=!!state.mine.likes[x.id],who=peopleFor(r=>(r.likes||{})[x.id]);
-  return `<article class="item"><div><h3>${x.u&&x.u.startsWith('https://')?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`:esc(x.n)}</h3><div class="meta">${esc(x.v)}</div><p>${esc(x.p)}</p>${x.m?`<div class="meta" style="margin-top:4px">${esc(x.m)}</div>`:''}</div>
+  return `<article class="item"><div><h3>${x.u&&x.u.startsWith('https://')?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`:esc(x.n)}</h3><div class="meta">${esc(x.v)}</div><p>${esc(x.p)}</p>${x.m?`<div class="meta" style="margin-top:4px">${esc(x.m)}</div>`:''}${x.sub&&x.o===state.me?`<div><button type="button" class="del" data-del="${esc(x.id)}">Remove my suggestion</button></div>`:''}</div>
   <button class="heart" data-like="${x.id}" aria-pressed="${on}" aria-label="Heart ${esc(x.n)}">♥ ${who.length||''}</button>
   <div class="who-likes">${who.length?esc(nameList(who)):''}</div></article>`}).join('');
 }
@@ -519,6 +531,9 @@ const ARTISTS=[
 ];
 const ARTIST_G={"r1": ["house", "bass"], "r2": ["house", "bass"], "r3": ["house", "techno", "bass"], "r4": ["house", "bass"], "r5": ["house", "bass"], "r6": ["house", "techno"], "r7": ["house", "bass"], "r8": ["house", "bass"], "r9": ["house", "bass"], "r10": ["bass"]};
 ARTISTS.forEach(a=>EVENTS.push(Object.assign({},a,{g:ARTIST_G[a.id].concat("artist"),v:"Artist to watch \u00b7 "+a.v})));
+const BASE_EVENTS=EVENTS.slice(),BASE_STAYS=STAYS.slice();let SUBS=[];
+function applySubs(){EVENTS.length=0;EVENTS.push(...BASE_EVENTS);STAYS.length=0;STAYS.push(...BASE_STAYS);
+ SUBS.forEach(x=>{if(x.k==='artist')EVENTS.push({id:x.id,u:x.u,g:['artist'],n:x.n,v:'Artist to watch \u00b7 Suggested by '+x.by,p:'',sub:true,o:x.o});else STAYS.push({id:x.id,u:x.u,n:x.n,v:'Suggested by '+x.by,p:'',sub:true,o:x.o})})}
 const FREE=[{id:'x1',n:'Beach day'},{id:'x2',n:'Long lunch'},{id:'x3',n:'Rest day'},{id:'x4',n:'Travel day'},{id:'x5',n:'Boat day'},{id:'x6',n:'Club night (lineup TBA)'},{id:'x7',n:'Sunset spot'}];
 const PLAN_LIVE=false;
 const itemById=id=>EVENTS.find(x=>x.id===id)||BOATS.find(x=>x.id===id)||ACTS.find(x=>x.id===id)||FREE.find(x=>x.id===id);
@@ -558,12 +573,12 @@ async function load(){
  const {data,error}=await sb.from('votes').select('id,name,dates,likes,date_notes,note');
  if(error){document.getElementById('status').textContent='Could not load votes right now. Retrying…';return}
  const all={};
- let plan=null;
- for(const r of data||[]){if(!r||!r.id)continue;if(r.id==='__plan'){plan=r.likes;continue}all[r.id]={dates:r.dates||{},likes:r.likes||{},note:String(r.note||''),dateNotes:(r.date_notes&&typeof r.date_notes==='object')?r.date_notes:{}};state.names[r.id]=String(r.name||'')}
+ let plan=null;const subs=[];
+ for(const r of data||[]){if(!r||!r.id)continue;if(r.id==='__plan'){plan=r.likes;continue}if(String(r.id).startsWith('sub_')){const l=(r.likes&&typeof r.likes==='object')?r.likes:{};let ok=!l.del&&(l.k==='artist'||l.k==='stay')&&typeof l.n==='string'&&l.n.trim()&&typeof l.u==='string';if(ok){try{ok=new URL(l.u).protocol==='https:'}catch(e){ok=false}}if(ok)subs.push({id:r.id,k:l.k,n:l.n.slice(0,80),u:l.u,o:String(l.o||''),t:Number(l.t)||0,by:String(r.name||'Someone').slice(0,40),raw:l});continue}all[r.id]={dates:r.dates||{},likes:r.likes||{},note:String(r.note||''),dateNotes:(r.date_notes&&typeof r.date_notes==='object')?r.date_notes:{}};state.names[r.id]=String(r.name||'')}
  if(all[state.me]&&!saveT){state.mine=all[state.me];noteEl.value=state.mine.note||''}
  if(saveT||!all[state.me]&&Object.keys(state.mine.dates).length)all[state.me]=state.mine;
  if(PLAN_LIVE&&!planT&&plan)state.plan=cleanPlan(plan);
- state.all=all;state.live=true;renderAll();
+ SUBS=subs.sort((a,b)=>a.t-b.t).slice(0,60);applySubs();state.all=all;state.live=true;renderAll();
 }
 if(CFG_OK){
  sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
@@ -571,6 +586,25 @@ if(CFG_OK){
  try{sb.channel('votes-live').on('postgres_changes',{event:'*',schema:'public',table:'votes'},()=>load()).subscribe()}catch(_){}
  setInterval(load,20000);
 }else{renderWho()}
+/* ---------- suggestions ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.open){if(!state.myName||!state.live){const st=document.getElementById('status');st.textContent='Add your name at the top first, then you can suggest things.';const n=document.getElementById('nameIn');n.scrollIntoView({block:'center'});n.focus();return}
+  const f=b.parentElement.querySelector('.sform');f.hidden=false;f.querySelector('input').focus()}
+ else if(b.hasAttribute('data-cancel')){b.closest('.sform').hidden=true}
+ else if(b.dataset.del){const x=SUBS.find(q=>q.id===b.dataset.del);if(!x||x.o!==state.me||!sb)return;if(!window.confirm('Remove this suggestion?'))return;
+  sb.from('votes').upsert({id:x.id,name:state.myName,dates:{},likes:Object.assign({},x.raw,{del:true}),date_notes:{},note:'',updated_at:new Date().toISOString()}).then(()=>load())}
+});
+document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.closest('.sform');if(!f)return;e.preventDefault();
+ const msg=f.querySelector('.sfmsg'),n=f.n.value.trim().slice(0,80);let u=f.u.value.trim();
+ if(!state.myName||!sb){msg.textContent='Add your name at the top first.';return}
+ if(SUBS.filter(x=>x.o===state.me).length>=10){msg.textContent='You have reached the limit of 10 suggestions. Remove one first.';return}
+ try{if(new URL(u).protocol!=='https:')throw 0}catch(_){msg.textContent='Please use a full link that starts with https://';return}
+ if(!n){msg.textContent='Add a name.';return}
+ msg.textContent='Saving…';
+ const {error}=await sb.from('votes').upsert({id:'sub_'+newId(),name:state.myName,dates:{},likes:{k:f.dataset.kind,n,u,o:state.me,t:Date.now()},date_notes:{},note:'',updated_at:new Date().toISOString()});
+ if(error){msg.textContent='Could not save just now. Try again.';return}
+ f.reset();f.hidden=true;msg.textContent='';await load()});
+
 }
 
 /* ---------- map ---------- */
@@ -624,5 +658,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);
    if(on){const n=a.parentElement;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}})}
  window.addEventListener('scroll',upd,{passive:true});upd()})();
+
 </script>
 </body></html>
