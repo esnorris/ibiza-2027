@@ -2,124 +2,171 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ibiza Sept 2027 Planner</title>
+<meta name="description" content="Vote on dates, club nights, boats and stays for our Ibiza trip, September 2027.">
+<meta property="og:type" content="website"><meta property="og:title" content="Ibiza, Sept 2027: vote on our trip">
+<meta property="og:description" content="Pick dates, heart club nights, boats and stays. No account needed.">
+<meta property="og:image" content="https://esnorris.github.io/ibiza-2027/og.png"><meta property="og:url" content="https://esnorris.github.io/ibiza-2027/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://esnorris.github.io/ibiza-2027/og.png">
+<meta name="theme-color" content="#0E1220">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a club flyer for friends, warm and loud but tidy
-   IDEA: a late-season party flyer pinned to a villa fridge
-   PICTURE: dusk over Es Vedra, a catamaran with decks, sun sinking
-   COLOUR and TYPE: deep Med blue, sunset coral, sand; Unbounded + Inter
-   LAYOUT: flyer hero, then vote sections stacked, tallies inline */
-:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#0c1726);--ink:light-dark(#10202f,#f2ebe0);--sea:#0f3b63;--coral:#ff6a4d;--sun:#ffb547;--sand:light-dark(#f1e4cf,#16243a);--line:light-dark(#e2d4bd,#243651);--mute:light-dark(#5b6878,#a5b0bf);--card:light-dark(#fff,#122036)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: late-night club flyer at sunset
+   IDEA: a dusk-lit lineup poster with the live vote board pinned on the sky
+   PICTURE: sun behind Es Vedra, a catamaran on the water
+   COLOUR and TYPE: ink navy, amber sun, coral; Anton headlines + Inter
+   LAYOUT: scene hero with the tally card, then date cards and a lineup list */
+:root{color-scheme:dark;--bg:#0E1220;--surf:#171C2E;--line:#2B3350;--text:#F4F1EA;--mute:#A8B0C4;--acc:#FFB547;--accfg:#0E1220;--coral:#FF7A52}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}h3{font-size:17px}
-.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--mute);max-width:68ch;margin:6px 0 20px}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:1.05}
+h2{font-size:clamp(34px,5vw,44px);margin-bottom:6px}h3{font-size:26px}
+a{color:inherit}.lede a,.watch a,.foot a{color:var(--acc)}.item h3 a{color:var(--text)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band+.band{border-top:1px solid var(--line)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:6px 0 22px}.lede a,.watch a{text-decoration:underline;text-underline-offset:3px}
 .small{font-size:13px;color:var(--mute)}
+section[id]{scroll-margin-top:60px}
+.sbar{position:sticky;top:0;z-index:30;background:rgba(14,18,32,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 max(3vw,10px)}
+.sbar nav{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}.sbar nav::-webkit-scrollbar{display:none}
+.sbar nav a{flex:none;padding:0 12px;min-height:48px;display:flex;align-items:center;white-space:nowrap;font-weight:600;font-size:15px;text-decoration:none}.sbar nav a:hover,.sbar nav a.on{color:var(--acc)}.sbar nav a.on{box-shadow:inset 0 -3px 0 var(--acc)}.band,.intro{scroll-margin-top:52px}
+.sbar button{min-height:40px;padding:0 14px;border:1px solid var(--text);background:transparent;color:var(--text);font-weight:600;white-space:nowrap}
+.sbar button:hover{border-color:var(--acc);color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+<style>
+#mapBox{height:min(62vh,520px);min-height:340px;border:1px solid var(--line);background:#0c1424}
+#mapBox .leaflet-tile{filter:brightness(.78) contrast(1.05) saturate(.8)}
+.pin{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.mapkey{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mapkey button{min-height:44px;padding:0 14px;border:1px solid var(--text);background:transparent;color:var(--text);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.mapkey button[aria-pressed=false]{opacity:.45}
+.mapkey i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.leaflet-popup-content{font-family:Inter,sans-serif;color:#111;margin:10px 14px}.leaflet-popup-content b{display:block;margin-bottom:2px}.leaflet-popup-content a{color:#0b5fb0}
+.mapfail{padding:24px;color:var(--text)}
+</style>
+</head><body>
 
 <style>
-.hero{background:linear-gradient(180deg,#1b2d55 0%,#5a3a6b 45%,#ff7a52 100%);color:#fff7ec;padding:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:end;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
-.hero h1{font-size:clamp(36px,6vw,64px)}
-.hero p{max-width:46ch;color:#ffe9d6;margin:14px 0 18px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.facts span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
-.scene{display:block;width:100%;height:auto}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.heroWrap{position:relative}
+.hero{position:relative;overflow:hidden;min-height:640px}
+.cd{background:rgba(14,18,32,.7);border:1px solid var(--acc);color:var(--acc);padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.hero>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.topnav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:20px max(5vw,16px)}
+.brand{font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:1px;text-transform:uppercase}.brand b{background:var(--acc);color:var(--accfg);padding:2px 8px;font-weight:400;margin-right:6px}
+.topnav nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:500;font-size:15px}.topnav nav a{text-decoration:none}.topnav nav a:hover{color:var(--acc)}
+.heroin{position:relative;z-index:2;padding:16px max(5vw,16px) 0;max-width:calc(640px + 10vw)}
+.hero h1{font-size:clamp(84px,13vw,150px);line-height:.9;letter-spacing:-1px}.hero h1 span{color:var(--acc)}
+.facts{position:absolute;z-index:2;left:max(5vw,16px);bottom:28px;display:flex;flex-wrap:wrap;gap:10px;max-width:60%}
+.facts span{background:rgba(14,18,32,.7);border:1px solid var(--text);padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.heroCard{position:absolute;z-index:3;right:max(5vw,16px);top:96px;width:340px;background:rgba(14,18,32,.92);border:1px solid var(--line);padding:22px}
+.heroCard h2{font-size:28px;margin-bottom:4px}
+.tb{margin-bottom:14px}.tbh{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.tbt{height:8px;background:var(--line);margin-top:6px}.tbt i{display:block;height:8px;background:var(--acc)}
+.th{font-weight:600;font-size:13px;color:var(--mute);margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.tn{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;padding:2px 0}
+@media(max-width:900px){.hero{min-height:520px}.heroCard{position:relative;right:auto;top:auto;width:auto;margin:20px max(5vw,16px) 0}.facts{max-width:none;right:max(5vw,16px)}.heroin{max-width:none}}
 </style>
-<header class="band hero"><div class="wrap">
-  <div>
-    <h1>Ibiza, late summer 2027</h1>
-    <p>Beaches, long lunches, boats, and a couple of proper club nights. Vote on dates, heart what you want, and the tallies update for everyone.</p>
-    <div class="facts">
-      <span>6 to 8 of us</span><span>~6 nights</span><span>Sept highs ~28°C / 82°F</span><span>Sea ~25°C / 77°F</span>
-    </div>
-  </div>
-  <svg class="scene" viewBox="0 0 640 360" role="img" aria-label="Sunset over the sea with a rock island and a catamaran">
-    <defs>
-      <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c2"/><stop offset=".55" stop-color="#ffc35a"/><stop offset="1" stop-color="#ff8a4d" stop-opacity="0"/></radialGradient>
-      <linearGradient id="seaG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e0674d"/><stop offset=".25" stop-color="#5a3d6e"/><stop offset="1" stop-color="#0f2a4d"/></linearGradient>
-      <linearGradient id="rockG" x1="0" x2="1"><stop offset="0" stop-color="#2a1c38"/><stop offset=".6" stop-color="#3d2747"/><stop offset="1" stop-color="#6b3e52"/></linearGradient>
-    </defs>
-    <circle cx="360" cy="200" r="120" fill="url(#sunG)"/>
-    <circle cx="360" cy="205" r="46" fill="#ffd27a"/>
-    <path d="M150 232 L205 120 L232 98 L262 140 L300 150 L338 232 Z" fill="url(#rockG)"/>
-    <path d="M232 98 L262 140 L250 232 L222 232 Z" fill="#7a4a5c" opacity=".45"/>
-    <rect x="0" y="230" width="640" height="130" fill="url(#seaG)"/>
-    <g fill="#ffd9a0" opacity=".7"><rect x="330" y="244" width="60" height="3" rx="1.5"/><rect x="315" y="258" width="90" height="3" rx="1.5"/><rect x="340" y="274" width="42" height="3" rx="1.5"/><rect x="300" y="292" width="120" height="2" rx="1"/></g>
-    <g transform="translate(430 250)">
-      <path d="M0 40 L170 40 L156 56 L12 56 Z" fill="#0b1830"/>
-      <path d="M8 40 L162 40 L162 34 L8 34 Z" fill="#f6efe4"/>
-      <rect x="40" y="16" width="70" height="18" rx="3" fill="#f6efe4"/>
-      <rect x="50" y="21" width="14" height="7" rx="1.5" fill="#1b2d55"/><rect x="70" y="21" width="14" height="7" rx="1.5" fill="#1b2d55"/>
-      <line x1="78" y1="16" x2="78" y2="-96" stroke="#f6efe4" stroke-width="3"/>
-      <path d="M80 -92 L80 12 L140 12 Z" fill="#fff4e6" opacity=".9"/>
-      <g fill="#ff6a4d"><circle cx="122" cy="28" r="4"/><circle cx="132" cy="28" r="4"/></g>
-      <rect x="116" y="31" width="22" height="3" fill="#0b1830"/>
-    </g>
-    <g fill="#ffe2b8" opacity=".55"><circle cx="490" cy="70" r="1.6"/><circle cx="560" cy="44" r="1.2"/><circle cx="90" cy="60" r="1.4"/><circle cx="40" cy="120" r="1"/></g>
-  </svg>
-</div></header>
+<div class="heroWrap"><header class="hero">
+  <svg viewBox="0 0 1280 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunset behind a rock island with a catamaran on the sea" style="position:absolute;left:0;top:0;width:100%;height:100%">
+      <defs>
+        <linearGradient id="gSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0E1220"/><stop offset="0.5" stop-color="#2B2A55"/><stop offset="0.8" stop-color="#B0556A"/><stop offset="1" stop-color="#FFA24D"/></linearGradient>
+        <linearGradient id="gSea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D2704F"/><stop offset="0.25" stop-color="#353B6B"/><stop offset="1" stop-color="#0E1220"/></linearGradient>
+        <radialGradient id="gSun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF3CC"/><stop offset="0.5" stop-color="#FFC35A" stop-opacity="0.7"/><stop offset="1" stop-color="#FF8A4D" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="0" y="0" width="1280" height="440" fill="url(#gSky)"/>
+      <circle cx="560" cy="440" r="280" fill="url(#gSun)"/>
+      <circle cx="560" cy="440" r="76" fill="#FFD27A"/>
+      <path d="M60 440 L170 250 L250 170 L300 150 L350 210 L430 238 L500 440 Z" fill="#14122A"/>
+      <path d="M300 150 L350 210 L330 440 L270 440 Z" fill="#4A3358" opacity="0.5"/>
+      <rect x="0" y="440" width="1280" height="200" fill="url(#gSea)"/>
+      <g fill="#FFD9A0" opacity="0.65"><rect x="520" y="456" width="80" height="3" rx="1.5"/><rect x="496" y="472" width="130" height="3" rx="1.5"/><rect x="526" y="490" width="68" height="3" rx="1.5"/><rect x="480" y="510" width="160" height="2" rx="1"/></g>
+      <g transform="translate(700 386) scale(1)"><path d="M0 40 L170 40 L156 56 L12 56 Z" fill="#0E1220"/><path d="M8 40 L162 40 L162 34 L8 34 Z" fill="#F6EFE4"/><rect x="40" y="16" width="70" height="18" rx="3" fill="#F6EFE4"/><rect x="50" y="21" width="14" height="7" rx="1.5" fill="#1b2d55"/><rect x="70" y="21" width="14" height="7" rx="1.5" fill="#1b2d55"/><line x1="78" y1="16" x2="78" y2="-96" stroke="#F6EFE4" stroke-width="3"/><path d="M80 -92 L80 12 L140 12 Z" fill="#FFF4E6" opacity="0.92"/></g>
+      <g fill="#FFE2B8" opacity="0.6"><circle cx="760" cy="60" r="1.6"/><circle cx="600" cy="120" r="1.2"/><circle cx="1180" cy="90" r="1.4"/></g>
+    </svg>
+  <div class="topnav"><div class="brand"><b>IBZ</b>Sept 2027</div><span class="cd" id="cd"></span></div>
+  <div class="heroin"><h1>Ibiza<br><span>Sept 2027</span></h1></div>
+  <div class="facts"><span>~6 nights</span><span>Sept highs ~82°F</span><span>Sea ~77°F</span></div>
+</header>
+  <aside class="heroCard" aria-label="Where it stands"><div id="tallyHero"></div></aside></div>
+<div class="sbar"><nav aria-label="Sections"><a href="#dates">Dates</a><a href="#music">Music</a><a href="#daytime">Daytime</a><a href="#boats">Boats</a><a href="#stay">Stay</a><a href="#map">Map</a><a href="#plan">Plan (soon)</a><a href="#costs">Flights &amp; costs</a><a href="#tally">Notes</a></nav><button type="button" id="copyLink">Copy link</button></div>
 
 <style>
-.who{background:var(--sand);border-bottom:1px solid var(--line)}
-.who .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-#status{font-weight:500}.nameform{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.nameform input,.nameform select{min-height:44px;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink)}.nameform button{min-height:44px;border:0;border-radius:10px;padding:0 16px;background:var(--sea);color:#fff;font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:14px}
-.nav{display:flex;gap:6px;overflow-x:auto}.nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:99px;font-size:14px}
+.intro{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding:28px max(5vw,16px);border-bottom:1px solid var(--line)}
+.intro p{margin:0;max-width:560px;color:var(--mute)}
+#status{font-weight:500;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chip{border:1px solid var(--line);padding:3px 10px;font-size:14px}
+.nameform{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px}.nameform label{font-weight:600}
+.nameform input,.nameform select{min-height:44px;border:1px solid var(--text);background:rgba(14,18,32,.35);color:var(--text);padding:0 14px;width:220px;max-width:100%;border-radius:0}.nameform select{width:auto}
+.nameform button{min-height:44px;padding:0 22px;border:0;background:var(--acc);color:var(--accfg);font-weight:700}
 </style>
-<section class="band who" style="padding-block:16px"><div class="wrap">
+<section class="intro">
+  <div><p>Beaches, long lunches, boats, and a couple of proper club nights. Vote on dates, heart what you want, and the tallies update for everyone.</p><ol class="how"><li>Add your name (no account needed).</li><li>Vote Yes, Maybe or No on each set of dates, and heart club nights, boats and stays.</li><li>Check back to see where everyone landed.</li></ol></div>
   <div><div id="status">Connecting to the shared board…</div><div class="chips" id="voters"></div>
   <form id="nameForm" class="nameform"><label for="nameIn">Your name</label><input id="nameIn" maxlength="40" autocomplete="nickname" placeholder="e.g. Ethan" required><button type="submit">Save</button>
   <select id="claim" hidden aria-label="Already voted on another device? Pick your name"><option value="">Voted on another device?</option></select></form></div>
-  <nav class="nav scroll" aria-label="Sections"><a href="#dates">Dates</a><a href="#music">Music</a><a href="#boats">Boats</a><a href="#stay">Stay</a><a href="#tally">Tally</a></nav>
-</div></section>
+</section>
 
 <style>
-.wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.win{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.win .d{font-family:Unbounded,sans-serif;font-size:19px;white-space:nowrap}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--sand);margin-right:4px}
-.tag.hot{background:var(--coral);color:#fff}
-.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.vote button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
-.vote button[aria-pressed=true][data-v=yes]{background:#1f8a5b;border-color:#1f8a5b;color:#fff}
-.vote button[aria-pressed=true][data-v=maybe]{background:var(--sun);border-color:var(--sun);color:#2b1a00}
-.vote button[aria-pressed=true][data-v=no]{background:#8a8f99;border-color:#8a8f99;color:#fff}
-.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--sand)}
-.bar i{display:block}.bar .y{background:#1f8a5b}.bar .m{background:var(--sun)}
+.wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.win{background:var(--surf);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:12px}
+.win .desc{color:var(--mute);flex:1}
+.win.best{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.badge{align-self:flex-start;background:var(--acc);color:var(--accfg);font-weight:700;font-size:13px;padding:3px 10px;text-transform:uppercase;letter-spacing:.5px}
+.more{min-height:44px;padding:0 22px;border:1px solid var(--text);background:transparent;color:var(--text);font-weight:600;margin-top:16px}.more:hover{border-color:var(--acc);color:var(--acc)}
+.bestline{margin:0 0 18px;font-weight:600}.bestline b{color:var(--acc)}
+.win .d{font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;text-transform:uppercase}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;background:var(--line);margin-right:4px}.tag.hot{background:var(--acc);color:var(--accfg);font-weight:700}
+.vote{display:flex;border:1px solid var(--text)}
+.vote button{flex:1;min-height:44px;border:0;background:transparent;color:var(--text);font-weight:600;font-size:16px}.vote button+button{border-left:1px solid var(--text)}
+.vote button[aria-pressed=true]{font-weight:700}
+.vote button[aria-pressed=true][data-v=yes]{background:var(--acc);color:var(--accfg)}
+.vote button[aria-pressed=true][data-v=maybe]{background:var(--coral);color:var(--accfg)}
+.vote button[aria-pressed=true][data-v=no]{background:#4A5272;color:#fff}
+.bar{display:flex;height:8px;background:var(--line)}.bar i{display:block}.bar .y{background:var(--acc)}.bar .m{background:var(--coral)}
 .names{font-size:13px;color:var(--mute);min-height:1.2em}
-.cmts p{margin:0 0 4px;font-size:14px;background:var(--sand);border-radius:8px;padding:6px 10px}.cmts:empty{display:none}
-.cin{width:100%;min-height:44px;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);margin-top:-4px}
+.cmts p{margin:0 0 4px;font-size:14px;background:var(--bg);padding:8px 12px}.cmts:empty{display:none}
+.cin{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--text);border-radius:0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.filters button{min-height:44px;padding:0 16px;border:1px solid var(--text);background:transparent;color:var(--text);font-weight:600}.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+.item{background:var(--surf);border:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.item h3 a{text-decoration:none}.item h3 a:hover{color:var(--acc)}.item p{margin:4px 0 0;font-size:15px;color:var(--mute)}.item .meta{font-size:13px;color:var(--mute)}
+.heart{min-width:64px;min-height:44px;border:1px solid var(--text);background:transparent;color:var(--text);font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 12px}
+.heart[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.who-likes{grid-column:1/-1;font-size:13px;color:var(--mute)}
+#events.list{grid-template-columns:1fr;gap:0}
+#events .item{background:none;border:0;border-top:1px solid var(--line);padding:18px 0}#events .item:last-child{border-bottom:1px solid var(--line)}
+.watch{background:var(--surf);border:1px solid var(--line);padding:16px 18px;margin:12px 0 18px}.watch b{color:var(--acc)}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:18px}
+.area{background:var(--surf);border:1px solid var(--line);padding:14px 16px}.area h3{font-size:20px;margin-bottom:4px}.area p{margin:0;font-size:14px;color:var(--mute)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tcard{background:var(--surf);border:1px solid var(--line);padding:18px}.tcard h3{font-size:22px}.tcard ol{margin:8px 0 0;padding-left:20px}.tcard li{margin:4px 0}
+.how{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:14px;max-width:560px}.how li{margin:2px 0}
+.soon .soonbody{opacity:.4;filter:grayscale(1);user-select:none}
+.panel{background:var(--surf);border:1px solid var(--line);padding:20px;margin-top:16px}
+.panel h3{font-size:24px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.row input,.row select,.plan select{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 12px;border-radius:0;font-size:16px}.row input{width:130px}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--acc);background:var(--acc);color:var(--accfg)!important;font-weight:700;text-decoration:none}.lk.o{background:transparent;color:var(--acc)!important}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}.cost div{background:var(--bg);border:1px solid var(--line);padding:12px 14px}.cost b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:16px}
+.day{background:var(--surf);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px}.day h3{font-size:22px;margin:0}.day .small{margin-top:-4px}
+.day ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;flex:1}
+.day li{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--bg);padding:6px 6px 6px 10px;font-size:14px}
+.day li button{min-width:36px;min-height:36px;border:0;background:transparent;color:var(--mute);font-size:18px}
+.day select{width:100%;font-size:15px}
+.note{width:100%;min-height:90px;border:1px solid var(--line);padding:10px;background:var(--surf);color:var(--text);border-radius:0}
 </style>
 <section class="band" id="dates"><div class="wrap">
   <h2>Pick our dates</h2>
-  <p class="lede">Six Thursday-to-Wednesday windows, so every option gets a weekend plus a Monday (Circoloco's night at DC10). Vote yes, maybe, or no on each, and leave a comment if you have a constraint or a preference. Late September into mid October is closing-party season; early September has the warmest sea and every residency still running.</p>
+  <p class="lede">Six windows starting on Thursdays, so every option gets a weekend plus a Monday (Circoloco's night at DC10). Vote yes, maybe, or no on each, and leave a comment if you have a constraint or a preference. Late September into mid October is closing-party season; early September has the warmest sea and most residencies still running.</p>
+  <div class="bestline" id="best" aria-live="polite"></div>
   <div class="wins" id="wins"></div>
   <p class="small" style="margin-top:12px">What's listed as "likely on" is based on 2026's schedule. 2027 dates are not announced yet, so treat these as patterns, not bookings.</p>
 </div></section>
 
-<style>
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.filters button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.filters button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
-.item p{margin:2px 0 0;font-size:15px}.item h3 a,.watch a,.lede a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.item h3 a:hover{color:var(--coral)}.item .meta{font-size:13px;color:var(--mute)}
-.heart{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px}
-.heart[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
-.who-likes{grid-column:1/-1;font-size:13px;color:var(--mute)}
-.watch{background:var(--sea);color:#eef4fb;border-radius:14px;padding:16px 18px;margin:12px 0 4px}
-.watch b{color:var(--sun)}
-</style>
-<section class="band" id="music" style="background:var(--sand)"><div class="wrap">
+<section class="band" id="music"><div class="wrap">
   <h2>Club nights worth planning around</h2>
   <div class="watch"><b>When will 2027 be announced?</b> In 2026, residency announcements landed mostly in January and February (Carl Cox, Defected, the [UNVRS] lineup and others), and closing-party dates firmed up over the summer. Expect the same rhythm: lock dates loosely now, then buy tickets once 2027 lineups drop around early 2027. Track it on <a href="https://www.beatportal.com/articles/1281659-ibiza-2026-dj-residencies" target="_blank" rel="noopener">Beatportal's residency guide</a> and the <a href="https://ticketsibiza.com/ibiza-calendar/ibiza-closing-parties-calendar/" target="_blank" rel="noopener">closing-party calendar</a>.</div>
   <p class="lede">House, techno, and bass picks, leaning underground over EDM. Heart the ones you'd want to hit. Dates shown are from the 2026 season as a guide to which night of the week each party runs.</p>
@@ -129,6 +176,14 @@ button{font:inherit;cursor:pointer}
   <div class="list" id="events"></div>
 </div></section>
 
+<section class="band" id="daytime"><div class="wrap">
+  <h2>Daytime in Ibiza</h2>
+  <p class="lede">Ideas for the in-between days: beaches, long lunches, sunsets, markets, hikes, water and wellness. Heart the ones you would do. Opening days and prices come from 2026 listings and can change, so check each link first.</p>
+  <div class="filters" id="actFilters" role="group" aria-label="Filter daytime activities"><button type="button" data-ag="all" aria-pressed="true">All</button><button type="button" data-ag="beach" aria-pressed="false">Beaches</button><button type="button" data-ag="food" aria-pressed="false">Food and lunch</button><button type="button" data-ag="sunset" aria-pressed="false">Sunset</button><button type="button" data-ag="market" aria-pressed="false">Markets and town</button><button type="button" data-ag="hike" aria-pressed="false">Hikes</button><button type="button" data-ag="water" aria-pressed="false">Water</button><button type="button" data-ag="wellness" aria-pressed="false">Wellness</button></div>
+  <div class="list" id="actList"></div>
+  <button type="button" class="more" id="actMore" hidden></button>
+</div></section>
+
 <section class="band" id="boats"><div class="wrap">
   <h2>Boats, decks and water</h2>
   <p class="lede">Yes, you can DJ on a boat. Several private charters rent Pioneer gear and take a USB, or let you bring your own DJ. Day trips stop for swimming, paddleboards and snorkelling.</p>
@@ -136,74 +191,139 @@ button{font:inherit;cursor:pointer}
   <p class="small" style="margin-top:12px">Prices are as listed by each operator for 2026 and will change for 2027. Confirm the deck model (CDJ or XDJ) and USB format before you prep a set.</p>
 </div></section>
 
-<style>
-.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-bottom:18px}
-.area{border-left:4px solid var(--coral);background:var(--card);border-radius:10px;padding:12px 14px}
-.area h3{font-size:15px;margin-bottom:4px}.area p{margin:0;font-size:14px;color:var(--mute)}
-</style>
-<section class="band" id="stay" style="background:var(--sand)"><div class="wrap">
+<section class="band" id="stay"><div class="wrap">
   <h2>Where to stay</h2>
   <p class="lede">For this trip (chill days, a few big nights), a villa between Ibiza Town and Playa d'en Bossa is the sweet spot: DC10, Hï, [UNVRS] and Pacha are all a short taxi away. San Antonio wins on sunsets and price; Santa Eulalia on calm. More in <a href="https://www.ibiza-spotlight.com/magazine/2025/01/feature-ibiza-virgin-guide-where-stay-ibiza" target="_blank" rel="noopener">Ibiza Spotlight's area guide</a>.</p>
   <div class="areas" id="areas"></div>
   <div class="list" id="stayList"></div>
-  <p class="small" style="margin-top:12px">Budget assumption: about $150 to $250 per person per night. Balearic tourist tax is about €2.20 per person per night on top, and some villas need a 7-night minimum.</p>
+  <p class="small" style="margin-top:12px">Budget assumption: about $150 to $250 per person per night. The Balearic tourist tax is about €2.20 per person per night (May to Oct) on top. Check minimum stays on villa listings.</p>
 </div></section>
 
-<style>
-.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.tcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.tcard ol{margin:8px 0 0;padding-left:20px}.tcard li{margin:4px 0}
-.note{width:100%;min-height:90px;font:16px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
-</style>
+<section class="band" id="map"><div class="wrap">
+  <h2>Map of the island</h2>
+  <p class="lede">Where the clubs, beaches, viewpoints and stay areas sit relative to each other. Tap a pin for a link to Google Maps. Pins are approximate, so use the Google Maps link for exact directions.</p>
+  <div class="mapkey" id="mapKey" role="group" aria-label="Show or hide map pins"></div>
+  <div id="mapBox" role="region" aria-label="Map of Ibiza"></div>
+  <p class="small" style="margin-top:12px">Map data from OpenStreetMap contributors. Stay pins mark areas, not specific listings. Ibiza is small: Ibiza Town to San Antonio is about 15 km, and the airport is about 10 minutes from Playa d'en Bossa.</p>
+</div></section>
+
+<section class="band soon" id="plan"><div class="wrap">
+  <h2>Build the week <span class="badge" style="vertical-align:middle;font-family:Inter,sans-serif">Coming soon</span></h2>
+  <p class="lede">Once the 2027 lineups are announced, we will sketch a day by day plan here, adding club nights, boats and chill days to each day. This is a preview of how it will look.</p>
+  <div class="soonbody" inert aria-hidden="true">
+    <div class="row"><label>Dates<select id="planWin"></select></label></div>
+    <div class="days" id="days"></div>
+  </div>
+</div></section>
+
+<section class="band" id="costs"><div class="wrap">
+  <h2>Flights and costs</h2>
+  <div class="panel" style="margin-top:0"><h3>Find flights</h3>
+    <p class="small" style="margin:0 0 12px">Your home airport is saved on this device only. Airlines only sell fares so far ahead, so results may be empty for now.</p>
+    <div class="row"><label>Home airport code<input id="fromAp" maxlength="3" placeholder="ORD" autocapitalize="characters" style="width:100px;text-transform:uppercase"></label>
+    <label>Dates<select id="flyWin"></select></label>
+    <a class="lk" id="gf" href="#" target="_blank" rel="noopener">Google Flights</a><a class="lk o" id="ky" href="#" target="_blank" rel="noopener">Kayak</a></div>
+  </div>
+  <div class="panel"><h3>Budget splitter</h3>
+    <p class="small" style="margin:0 0 12px">Rough math only. Use one currency for every box. Saved on this device only.</p>
+    <div class="row">
+      <label>People<input id="b_ppl" type="number" min="1" inputmode="numeric"></label>
+      <label>Nights<input id="b_n" type="number" min="1" inputmode="numeric"></label>
+      <label>Stay total per night<input id="b_stay" type="number" min="0" inputmode="decimal"></label>
+      <label>Boat day total<input id="b_boat" type="number" min="0" inputmode="decimal"></label>
+      <label>Club tickets each<input id="b_club" type="number" min="0" inputmode="decimal"></label>
+      <label>Food and extras each per day<input id="b_food" type="number" min="0" inputmode="decimal"></label>
+      <label>Flight each<input id="b_fly" type="number" min="0" inputmode="decimal"></label>
+    </div>
+    <div class="cost"><div>Per person<b id="o_pp">0</b></div><div>Whole group<b id="o_all">0</b></div><div>Stay per person<b id="o_stay">0</b></div></div>
+  </div>
+</div></section>
+
 <section class="band" id="tally"><div class="wrap">
-  <h2>Where the group is landing</h2>
-  <p class="lede">Live totals from everyone's votes. Dates count yes as 2 and maybe as 1.</p>
-  <div class="tally" id="tallyBox"></div>
-  <div style="margin-top:18px;max-width:640px">
-    <label for="note"><h3 style="margin-bottom:6px">Your note to the group</h3></label>
-    <textarea id="note" class="note" placeholder="Flights you're eyeing, PTO limits, must-dos…"></textarea>
+  <h2>What the group likes</h2>
+  <p class="lede">Live totals from everyone's hearts on boats, daytime ideas and stays. Dates count yes as 2 and maybe as 1 in the card at the top.</p>
+  <div class="tally" id="tallyMore"></div>
+  <div style="margin-top:24px;max-width:640px">
+    <label for="note"><h3 style="font-size:22px;margin-bottom:6px">Your note to the group</h3></label>
+    <textarea id="note" class="note" placeholder="PTO limits, must-dos, ideas…"></textarea>
     <div class="small" id="notes"></div>
   </div>
 </div></section>
 
 <footer class="band small" style="border-top:1px solid var(--line)"><div class="wrap">Anyone with this link can vote, so keep it in the group chat. 
-Event info from 2026 listings on Resident Advisor, Ibiza Spotlight, ticketsibiza.com, DJ Mag, Ibiza Rocks and venue sites. Boat details from TicketMarketIbiza, SamBoat and Click&amp;Boat listings. Stays from Airbnb, Vrbo, Expedia and hotel sites. Check every price and date before booking.
+Event info from 2026 listings on Resident Advisor, Ibiza Spotlight, ticketsibiza.com, DJ Mag, Ibiza Rocks and venue sites. Boat details from TicketMarketIbiza, SamBoat and Click&amp;Boat listings. Daytime ideas from Ibiza Spotlight, Spain.info, Komoot, Civitatis, Clubtickets, Barcelo and venue sites. Stays from Airbnb, Vrbo, Expedia and hotel sites. Event dates and prices last checked Dec 4, 2026. Check every price and date before booking.
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WINS=[
- {id:'w1',d:'Sep 2 – 8',t:['US Labor Day Mon 6th','Peak warmth'],on:'All residencies running. Mondays at DC10, Defected Thursdays, Pikes Tuesdays at 528. In 2026 Bass Jamz had a Fri 4 Sep date.'},
- {id:'w2',d:'Sep 9 – 15',t:['Full season'],on:'Still mid-season: Resistance techno Wednesdays at Amnesia ran into mid September in 2026, plus Circoloco and Defected.'},
- {id:'w3',d:'Sep 16 – 22',t:['Crowds thinning'],on:'Some residencies wrap up around now (Resistance ended 16 Sep in 2026). Good balance of calmer beaches and full club week.'},
- {id:'w4',d:'Sep 23 – 29',t:['Closings begin','hot'],on:'Closing-party season kicks off. In 2026: Bass Jamz Sun 27 Sep, Capriati Metamorfosi closing Tue 29 Sep.'},
- {id:'w5',d:'Sep 30 – Oct 6',t:['Big closings','hot'],on:'In 2026 this weekend had Carl Cox and Solomun closings (Sun 4 Oct), Glitterbox and elrow closings. Expect high prices.'},
- {id:'w6',d:'Oct 7 – 12',t:['Grand finale','hot'],on:'Hï and Amnesia closings (Fri 9 and Sat 10 Oct in 2026) and Circoloco closing at DC10 (Mon 12 Oct in 2026). Sea cooling a bit.'}
+ {id:'w1',s:'2027-09-02',e:'2027-09-08',d:'Sep 2 – 8',t:['US Labor Day Mon 6th','Peak warmth'],on:'Most residencies running. Mondays at DC10, Defected Thursdays, Pikes Tuesdays at 528. In 2026 Bass Jamz had a Fri 4 Sep date.'},
+ {id:'w2',s:'2027-09-09',e:'2027-09-15',d:'Sep 9 – 15',t:['Full season'],on:'Still mid-season: Resistance techno Wednesdays at Amnesia ran into mid September in 2026, plus Circoloco and Defected.'},
+ {id:'w3',s:'2027-09-16',e:'2027-09-22',d:'Sep 16 – 22',t:['Crowds thinning'],on:'Some residencies wrap up around now (Resistance ended 16 Sep in 2026). Good balance of calmer beaches and full club week.'},
+ {id:'w4',s:'2027-09-23',e:'2027-09-29',d:'Sep 23 – 29',t:['Closings begin','hot'],on:'Closing-party season kicks off. In 2026: Bass Jamz Sun 27 Sep, Capriati Metamorfosi closing Tue 29 Sep.'},
+ {id:'w5',s:'2027-09-30',e:'2027-10-06',d:'Sep 30 – Oct 6',t:['Big closings','hot'],on:'In 2026 this weekend had Carl Cox and Solomun closings (Sun 4 Oct), Glitterbox and elrow closings. Expect high prices.'},
+ {id:'w6',s:'2027-10-07',e:'2027-10-12',d:'Oct 7 – 12',t:['Grand finale','hot'],on:'Hï and Amnesia closings (Fri 9 and Sat 10 Oct in 2026) and Circoloco closing at DC10 (Mon 12 Oct in 2026). Sea cooling a bit.'}
 ];
 const EVENTS=[
  {id:'e1',u:'https://de.ra.co/news/84796',g:['house','techno'],n:'Circoloco',v:'DC10 · Mondays',p:'The island\'s long-running underground party, house and techno. Ran 27 Apr to 12 Oct in 2026.'},
- {id:'e2',u:'https://djmag.com/news/amnesia-ibiza-announces-full-2026-pyramid-line-amelie-lens-jeff-mills-more',g:['techno'],n:'Pyramid',v:'Amnesia',p:'Amnesia\'s techno series; 2026 billed Amelie Lens, Jeff Mills and more.'},
+ {id:'e2',u:'https://djmag.com/news/amnesia-ibiza-announces-full-2026-pyramid-line-amelie-lens-jeff-mills-more',g:['techno'],n:'Pyramid',v:'Amnesia · Sundays',p:'Amnesia\'s techno series. 2026 ran 14 Jun to 4 Oct and billed Amelie Lens, Jeff Mills (one Ibiza date, 27 Sep) and Richie Hawtin.'},
  {id:'e3',u:'https://electronicgroove.com/?p=190383',g:['techno'],n:'Resistance',v:'Amnesia · Wednesdays',p:'Adam Beyer every date with ARTBAT, Eric Prydz, Boris Brejcha. Jul 22 to Sep 16 in 2026.'},
- {id:'e4',u:'https://www.ibizarocks.com/?p=65012',g:['house'],n:'Defected',v:'Chinois · Thursdays',p:'Classic and new house; Kerri Chandler, Sam Divine, Riva Starr in 2026. May 7 to Oct 8 in 2026.'},
- {id:'e5',u:'https://electronicgroove.com/?p=188586',g:['house'],n:'Pikes Presents',v:'528 Ibiza · Tuesdays',p:'Carl Craig, Bonobo, Basement Jaxx, Groove Armada in 2026. Ran to Oct 6.'},
+ {id:'e4',u:'https://www.ibizarocks.com/?p=65012',g:['house'],n:'Defected',v:'Chinois · Thursdays',p:'House from the Defected label. Ran 7 May to 8 Oct in 2026. Check the label for 2027 artist announcements.'},
+ {id:'e5',u:'https://electronicgroove.com/?p=188586',g:['house'],n:'Pikes Presents',v:'528 Ibiza · Tuesdays',p:'2026 billed Carl Craig, Bonobo, Basement Jaxx and Groove Armada (DJ sets), among others. Ran 26 May to 6 Oct, plus a few extra dates.'},
  {id:'e6',u:'https://www.ibizarocks.com/?p=65367',g:['bass'],n:'Gaskin\'s Bass Jamz',v:'528 Ibiza · select dates',p:'UK bass-leaning house; four 2026 shows including Fri 4 Sep and Sun 27 Sep.'},
- {id:'e7',u:'https://www.ibizarocks.com/?p=66302',g:['bass'],n:'Makino DnB at Sigma',v:'Sigma · monthly',p:'A newer monthly drum and bass residency, one of the few proper DnB nights on the island.'},
+ {id:'e7',u:'https://www.ibizarocks.com/?p=66302',g:['bass'],n:'Makino DnB at Sigma',v:'Sigma · monthly Fridays',p:'Monthly drum and bass residency in a small room (about 110 capacity). 2026 ran Apr to Sep, last date Fri 18 Sep.'},
  {id:'e8',u:'https://djmag.com/news/carl-cox-shares-full-unvrs-ibiza-2026-residency-line',g:['house','techno','closing'],n:'Carl Cox closing',v:'[UNVRS] · Sunday',p:'Sun 4 Oct in 2026. Bigger room, bigger crowd.'},
  {id:'e9',u:'https://www.technoairlines.com/blog/ibiza-closing-parties-guide',g:['house','closing'],n:'Solomun +1 closing',v:'Pacha · Sunday',p:'All-night-long closing on Sun 4 Oct in 2026.'},
- {id:'e10',u:'https://www.ibiza-spotlight.com/magazine/2026/09/ibiza-2026-closing-party-guide-part-five',g:['house','techno','closing'],n:'Hï Ibiza closing',v:'Hï Ibiza · Friday',p:'2026: Loco Dice, East End Dubs, Hot Since 82, Butch (Fri 9 Oct).'},
+ {id:'e10',u:'https://www.ibiza-spotlight.com/magazine/2026/09/ibiza-2026-closing-party-guide-part-five',g:['house','techno','closing'],n:'Hï Ibiza closing',v:'Hï Ibiza · Friday',p:'Fri 9 Oct in 2026: Black Coffee, The Martinez Brothers, Paco Osuna and more. More house than techno.'},
  {id:'e11',u:'https://www.ibiza-spotlight.com/magazine/2026/09/ibiza-2026-closing-party-guide-part-three',g:['techno','closing'],n:'Capriati Metamorfosi closing',v:'Amnesia · Tuesday',p:'Joseph Capriati\'s techno night closed Tue 29 Sep in 2026.'},
- {id:'e12',u:'https://www.technoairlines.com/blog/ibiza-closing-parties-guide',g:['house','closing'],n:'Glitterbox closing',v:'Amnesia · Friday',p:'House and disco with Danny Tenaglia in 2026. Fun, less underground.'}
+ {id:'e12',u:'https://www.technoairlines.com/blog/ibiza-closing-parties-guide',g:['house','closing'],n:'Glitterbox closing',v:'Amnesia · Friday',p:'Fri 2 Oct in 2026: Danny Tenaglia and Dave Lee. House and disco, a bit less underground.'}
+];
+const ACTS=[
+ {id:'a1',u:"https://www.barcelo.com/pinandtravel/en/best-beaches-in-ibiza/",g:['beach'],n:"Cala Comte (Cala Conta)",v:"West coast · near Sant Antoni",p:"Calm, clear water that suits paddleboarding and snorkelling, with views of small offshore islets and a little beach bar."},
+ {id:'a2',u:"https://www.clubtickets.com/blog/beach-restaurants",g:['food'],n:"Sa Trinxa",v:"Ses Salines beach",p:"Informal beach restaurant at the far end of Ses Salines with a long link to daytime music. Easy and lively for a group."},
+ {id:'a3',u:"https://theculturetrip.com/articles/the-most-awe-inspiring-places-to-watch-the-sunset-in-ibiza",g:['sunset'],n:"Sunset Ashram",v:"Cala Comte",p:"Bar and restaurant on a rocky platform over the beach, with resident and guest DJs. Reserve ahead, it gets busy later in the day."},
+ {id:'a4',u:"https://www.nomadotravel.app/en/guides/ibiza-dalt-vila-guide",g:['market'],n:"Dalt Vila old town",v:"Ibiza Town · UNESCO site",p:"Walled hilltop old town listed by UNESCO in 1999. Streets and ramparts are free to enter. Go early morning or late afternoon to avoid the heat."},
+ {id:'a5',u:"https://blog.tui-blue.com/en/most-beautiful-hikes-in-ibiza/",g:['hike'],n:"Torre des Savinar (Pirate Tower)",v:"Sant Josep · viewpoint",p:"Short walk, about 20 minutes from the car park, to a cliff viewpoint facing Es Vedrà. Steep and narrow at the top, and parking fills up at sunset."},
+ {id:'a6',u:"https://www.civitatis.com/en/cala-codolar/kayak-snorkelling-tour/?aid=127",g:['water'],n:"Kayak and snorkel tour",v:"Cala Codolar · about 3 hrs",p:"Includes kayak and snorkelling gear, an English-speaking guide and snacks."},
+ {id:'a7',u:"https://www.atzaro.com/spa-ibiza/day-experiences/",g:['wellness'],n:"Atzaró spa day",v:"Countryside · adults only",p:"Day experiences include a daybed, pool, spa facilities, a yoga class and a food and drink credit. Prices change by season, so check for 2027."},
+ {id:'a8',u:"https://www.lonelyplanet.com/articles/best-beaches-in-ibiza",g:['beach'],n:"Cala Bassa",v:"West coast · Sant Antoni",p:"White sand and shallow turquoise water backed by pine forest, with a lively beach club and restaurants."},
+ {id:'a9',u:"https://illesbalears.travel/en/ibiza/let-yourself-be-seduced-by-the-rhythm-of-the-drums-in-cala-de-benirras",g:['sunset'],n:"Benirràs sunset drummers",v:"North coast · Sundays",p:"Weekly sunset drumming on the beach, with hippy market stalls nearby. It gets very busy, so arrive early."},
+ {id:'a10',u:"https://www.clubtickets.com/blog/beach-restaurants",g:['food'],n:"Beachouse",v:"Playa d'en Bossa",p:"Sits right on Playa d'en Bossa, an easy beach lunch before a night out in that area."},
+ {id:'a11',u:"https://www.spain.info/en/discover-spain/ibiza-markets-shopping/",g:['market'],n:"Punta Arabí hippy market",v:"Es Canar · Wednesdays",p:"Founded in 1973 and the island's largest hippy market. Held Wednesdays from April to October, with September hours listed as 10am to 7pm. Confirm it is running."},
+ {id:'a12',u:"https://www.lonelyplanet.com/articles/best-beaches-in-ibiza",g:['beach'],n:"Ses Salines (Las Salinas)",v:"South · natural park",p:"Sugar-white sand among pine groves, dunes and salt flats, known for beachfront bars with Balearic-beat parties."},
+ {id:'a13',u:"https://www.barcelo.com/guia-turismo/en/spain/ibiza/experiences/water-sports-and-activities-in-ibiza/",g:['water'],n:"Guided kayak and snorkel along Es Figueral",v:"East coast",p:"Kayak past caves and cliffs with snorkel stops. Listed from €50."},
+ {id:'a14',u:"https://www.komoot.com/highlight/5694479",g:['hike'],n:"Cap de Sa Talaia loop from Cala Vedella",v:"Moderate · about 16 km",p:"About 16 km and 5 hours on Komoot, passing the Grave Cross viewpoint with views of Es Vedrà and Vedranell."},
+ {id:'a15',u:"https://seeibiza.com/news/sunset-hotspots-in-island-711169",g:['sunset'],n:"Café del Mar and Café Mambo",v:"San Antonio · Sunset Strip",p:"Café del Mar is called the birthplace of sunset DJ sessions, and Café Mambo books DJs nearby. The bars are open May to October."},
+ {id:'a16',u:"https://www.ibiza-spotlight.com/restaurants/beach_i.htm",g:['food'],n:"Blue Marlin Ibiza",v:"Sant Josep coast",p:"Beach club and restaurant that mixes music, Mediterranean food and sunsets."},
+ {id:'a17',u:"https://www.spain.info/en/discover-spain/ibiza-markets-shopping/",g:['market'],n:"Las Dalias market",v:"Sant Carles · north",p:"Classic hippy market with 200 plus stalls. Saturday day market, plus summer night markets on certain weekdays, so check which days run."},
+ {id:'a18',u:"https://www.casapilot.com/en/blog/best-beaches-ibiza",g:['beach'],n:"Cala d'Hort",v:"South-west · views of Es Vedrà",p:"Small bay facing Es Vedrà and popular with photographers. Sunset can be a bit quieter here than at Cala Comte."},
+ {id:'a19',u:"https://www.barcelo.com/guia-turismo/en/spain/ibiza/experiences/water-sports-and-activities-in-ibiza/",g:['water'],n:"Beach hopping cruise",v:"4 hrs · from the Bassa and Comte coast",p:"Cruise with lunch, paddleboarding and snorkelling, listed at €180."},
+ {id:'a20',u:"https://www.civitatis.com/en/ibiza-town/day-pass-mim-melia/",g:['wellness'],n:"MiM Ibiza day pass",v:"Ibiza Town · adults only",p:"Day pass with an outdoor pool, gym and spa access, open 11am to 5pm daily."},
+ {id:'a21',u:"https://www.komoot.com/highlight/439748",g:['hike'],n:"Torre des Savinar and Cap Llentrisca loop",v:"Hard · about 21 km",p:"Komoot lists 21.3 km and about 6.5 hours with big elevation changes and views of Es Vedrà. Needs good fitness."},
+ {id:'a22',u:"https://falstaff.com/en/the-best/the-10-best-lunch-spots-in-ibiza",g:['food'],n:"Yemanjá",v:"Cala Jondal",p:"Rustic Ibizan restaurant on Cala Jondal bay with Mediterranean cooking."},
+ {id:'a23',u:"https://www.ibiza-spotlight.com/magazine/2016/08/feature-ibiza-virgins-guide-sunsets",g:['sunset'],n:"Cala Tarida",v:"West coast",p:"Long white-sand beach that works for sunset, with beachfront restaurants for cocktails and dinner."},
+ {id:'a24',u:"https://www.ferryhopper.com/en/blog/featured/best-water-sports-ibiza",g:['water'],n:"Jet skis",v:"San Antonio bay",p:"San Antonio bay is the hub, with rentals also at Santa Eulalia, Cala Bassa and Cala Conta. Stay 250 m from beaches and wear a life jacket."},
+ {id:'a25',u:"https://www.amarehotels.com/blog/ibiza-flea-markets/",g:['market'],n:"Playa d'en Bossa evening market",v:"Playa d'en Bossa",p:"Small artisan and souvenir market in a pedestrian zone near the beach, listed daily May to October from 6pm to midnight."},
+ {id:'a26',u:"https://www.clubtickets.com/blog/beach-restaurants",g:['food'],n:"El Chiringuito",v:"Es Cavallet beach",p:"Elegant dining area on the beach, suited to a long lunch that becomes the whole afternoon."},
+ {id:'a27',u:"https://www.nh-hotels.com/en/travel-guides/ibiza/ultimate-guide-trip",g:['beach'],n:"Talamanca",v:"Near Ibiza Town",p:"Close to town and often named among the best beaches for swimming and snorkelling."},
+ {id:'a28',u:"https://book.daypassapp.com/spain/ibiza/casa-tuya-day-pass-ibiza",g:['wellness'],n:"Casa Tuya day pass",v:"Wellness day pass",p:"Includes group breathwork, group meditation and lunch, with massages and facials as add-ons."},
+ {id:'a29',u:"https://www.hoteis.com/go/spain/best-natural-sights-ibiza",g:['hike'],n:"Cala d'en Serra to Far des Moscarter",v:"North coast trail",p:"Trail along the northern tip of the island, listed among Ibiza's best viewpoints."},
+ {id:'a30',u:"https://www.civitatis.com/en/cala-codolar/cala-colar-paddleboarding-snorkelling/?aid=127",g:['water'],n:"Paddleboarding and snorkelling",v:"Cala Codolar · west coast",p:"Guided paddleboard and snorkel session in a west coast cove."},
+ {id:'a31',u:"https://www.clubtickets.com/blog/top-10-ibiza-water-sports",g:['water'],n:"Scuba diving",v:"Several bases",p:"Excursions run from San Antonio, Santa Eulalia, Marina Botafoch and Formentera."},
+ {id:'a32',u:"https://www.yahoo.com/news/ibiza-apos-best-beach-restaurants-080000704.html",g:['food'],n:"Amante Ibiza",v:"Sol d'en Serra, Cala Llonga",p:"Named best for views in a roundup of Ibiza beach restaurants."},
+ {id:'a33',u:"https://www.booking.com/attractions/es/priekh1vxjhy-secret-cave-yoga-and-es-vedra-experience-in-ibiza.html",g:['wellness'],n:"Secret cove yoga",v:"Guided experience",p:"Yoga session in a hidden cove with mats provided, billed as wellness, nature and relaxation."}
 ];
 const BOATS=[
- {id:'b1',u:'https://ticketmarketibiza.com/?p=19820',n:'Lady Virginia, DJ boat',v:'4 hrs · midday or sunset · up to 15',p:'€2,200 all in. Pro DJ gear add-on €300 (+€500 refundable deposit). Bring a Pioneer-compatible USB and headphones.',m:'via TicketMarketIbiza'},
- {id:'b2',u:'https://www.samboat.com/boat-rental/ibiza-town/catamaran/43515',n:'Ibiza Town catamaran, bring your own DJ',v:'Full or half day',p:'Operator allows guests to bring their own DJ; pro music equipment €400 (€450 for 8+ hrs). Menus and BBQ extra.',m:'SamBoat listing 43515'},
- {id:'b3',u:'https://ticketmarketibiza.com/?p=20450',n:'Saxdor 320 "IrisBlue"',v:'Full day · up to 8 + captain',p:'€1,600 with fuel, SUP and snorkel. Routes to Formentera and Es Vedrà or the west coast coves. No DJ setup listed, so ask.',m:'from San Antonio'},
- {id:'b4',u:'https://www.clickandboat.com/en/activities/ibiza/a-perfect-day-in-ibiza-swim-sunbathe-enjoy-the-sea-18832',n:'Day catamaran for 10 to 12',v:'8 hrs · skipper',p:'Sound system, paddleboard, snorkel gear, swim stops; several Click&Boat listings out of Ibiza Town marinas. Good chill-day boat.',m:'Click&Boat'},
- {id:'b5',u:'https://www.ibiza-spotlight.com/boat-charters/groups',n:'Formentera + Ses Illetes day',v:'Boat or ferry',p:'The classic Ibiza day out: white sand, turquoise water. Do it on a charter day or by ferry from Ibiza Town or Santa Eulalia.',m:'Water day'},
- {id:'b6',u:'https://ticketmarketibiza.com/?p=20450',n:'Es Vedrà and west coast coves',v:'Sunset run',p:'Cala Bassa, Cala Conta, Es Vedrà at golden hour. Pairs well with your own sunset set on deck.',m:'Water day'}
+ {id:'b1',u:'https://ticketmarketibiza.com/?p=19820',n:'Lady Virginia, DJ boat',v:'4 hrs · up to 45 guests',p:'Listed at €2,200 for up to 15 guests, plus €50 per extra guest. Pro DJ gear add-on €300 (+€500 refundable deposit). Bring a Pioneer-compatible USB and headphones.',m:'via TicketMarketIbiza'},
+ {id:'b2',u:'https://www.samboat.com/boat-rental/ibiza-town/catamaran/43515',n:'Ibiza Town catamaran, bring your own DJ',v:'4, 6 or 8 hr charters · licensed for 79',p:'Listing says you can bring your own DJ. Pro music equipment €400 (up to 8 hrs) or €450 (8+ hrs), with a €500 deposit. Confirm extras with the operator.',m:'SamBoat listing 43515'},
+ {id:'b3',u:'https://ticketmarketibiza.com/?p=20450',n:'Saxdor 320 "IrisBlue"',v:'7 hrs · up to 8 + captain',p:'Listed 2027 prices: €1,750 high season on the west coast or north routes, €2,250 to Formentera. Includes captain, fuel, snorkel gear, paddleboards and a drinks package. Pioneer CDJs are an optional €150 extra.',m:'from San Antonio'},
+ {id:'b4',u:'https://www.clickandboat.com/en/activities/ibiza/a-perfect-day-in-ibiza-swim-sunbathe-enjoy-the-sea-18832',n:'Day catamaran for 10 to 12',v:'8 hrs · up to 12 + skipper',p:'Sound system, paddleboard and snorkel gear included. Departs usually from Marina Port Ibiza. Listing shows a €320 mandatory cleaning and skipper fee.',m:'Click&Boat'},
+ {id:'b5',u:'https://ticketmarketibiza.com/?p=20450',n:'Formentera day by charter',v:'Longer route',p:'Formentera is an optional route on the Saxdor charter above (listed at €2,250 in high season, with an optional restaurant lunch).',m:'Water day'},
+ {id:'b6',u:'https://ticketmarketibiza.com/?p=20450',n:'Es Vedrà and west coast coves',v:'Sunset run',p:'The west coast route on the Saxdor charter covers Cala Bassa, Cala Conta, Cala Tarida and views of Es Vedrà. Pairs well with your own sunset set on deck.',m:'Water day'}
 ];
 const AREAS=[
  ['Ibiza Town / Talamanca','Walkable old town and marina, Pacha and Chinois close, Hï and Ushuaïa about 10 min by taxi.'],
@@ -213,12 +333,12 @@ const AREAS=[
  ['Sant Josep countryside','Private villas with pools; need taxis or a rental car.']
 ];
 const STAYS=[
- {id:'s1',u:'https://www.airbnb.com/rooms/12185490',n:'Villa Suki (Sant Josep)',v:'Villa · sleeps 8 · 4 bed, private pool',p:'About 5 min drive to Playa d\'en Bossa, Ibiza Town and the airport. Rated 4.8 on 123 Airbnb reviews.',m:'Best fit for club nights'},
- {id:'s2',u:'https://vrbo.com/en-gb/p6033921',n:'Villa near Ibiza Town (Vrbo)',v:'Villa · sleeps 8 · 4 bed, pool',p:'About 8 min to the port and 10 min to Bossa beach. Several similar listings; good for one shared base.',m:'Ibiza Town side'},
- {id:'s3',u:'https://www.expedia.com/cn/Sant-Josep-De-Sa-Talaia-Hotels-Villa-Carvi-Fantastic-Location-Wifi-Amazing-Pool-Walk-To-Amenities.h33591128.Hotel-Information',n:'Villa Carvi (near San Antonio)',v:'Villa · sleeps 10 to 12 · 5 bed',p:'Room to grow if the group hits 8+. Was listed from about $1,469/night in Oct 2025, which splits to roughly $150 to $185 each.',m:'Big group option'},
- {id:'s4',u:'https://www.pikesibiza.com/hotel',n:'Pikes Ibiza (San Antonio)',v:'Adults-only boutique hotel · 26 rooms',p:'Legendary music hotel with pool, restaurant and parties. Rooms listed from €209/night.',m:'Hotel with history'},
- {id:'s5',u:'https://expedia.co.uk/Sant-Antoni-de-Portmany-hotels-Hostal-La-Torre.h11769115.Hotel-information',n:'Hostal La Torre (San Antonio bay)',v:'Small waterfront hotel',p:'Sunset terrace, garden, restaurant, quiet. Off-season rates from about $83; September will be higher.',m:'Sunset + budget'},
- {id:'s6',u:'https://www.ibizarocks.com/?p=65367',n:'Ibiza Rocks Hotel (San Antonio)',v:'Party hotel · up to 3 per room',p:'September 2026 nights from €51 per person. Loud and mainstream by day, but cheap and central.',m:'Budget pick'}
+ {id:'s1',u:'https://www.airbnb.com/rooms/12185490',n:'Villa Suki (Sant Josep)',v:'Villa · sleeps 8 · 4 bed, private pool',p:'About 3 km to Playa d\'en Bossa and the airport, 5 km to Ibiza Town. Rated 4.79 on 131 Airbnb reviews.',m:'Best fit for club nights'},
+ {id:'s2',u:'https://vrbo.com/en-gb/p6033921',n:'Ibiza villas on Vrbo',v:'Villas sleeping 8 to 12',p:'A page of Ibiza villa listings, several with 4 to 6 bedrooms and some with pools. Check each listing for pool and distance to town.',m:'Browse options'},
+ {id:'s3',u:'https://www.expedia.com/cn/Sant-Josep-De-Sa-Talaia-Hotels-Villa-Carvi-Fantastic-Location-Wifi-Amazing-Pool-Walk-To-Amenities.h33591128.Hotel-Information',n:'Villa Carvi (near San Antonio)',v:'Villa · sleeps up to 8 listed, 10 to 11 in description · 5 bed',p:'Room to grow if the group is bigger. San Antonio Bay is about 5 minutes on foot. No nightly price shown, so check dates.',m:'Big group option'},
+ {id:'s4',u:'https://www.pikesibiza.com/hotel',n:'Pikes Ibiza (San Antonio)',v:'Boutique hotel · 26 rooms and suites',p:'Legendary music hotel with a pool, restaurant and parties. Check the site for rates and availability.',m:'Hotel with history'},
+ {id:'s5',u:'https://expedia.co.uk/Sant-Antoni-de-Portmany-hotels-Hostal-La-Torre.h11769115.Hotel-information',n:'Hostal La Torre (San Antonio bay)',v:'Small waterfront hotel',p:'Terrace, garden and on-site restaurant on the waterfront at Cap Negret. A December night for two showed from about £59; September will be higher.',m:'Sunset + budget'},
+ {id:'s6',u:'https://ibizarocks.com/hotel',n:'Ibiza Rocks Hotel (San Antonio)',v:'Adults-only party hotel · 3-share rooms',p:'Ibiza Rocks lists September stays from about €61 per person per night on a 3-share (check 2027). Loud and mainstream by day, but cheap and central.',m:'Budget pick'}
 ];
 
 const state={me:null,myName:'',mine:{dates:{},likes:{},note:'',dateNotes:{}},all:{},names:{},live:false};
@@ -231,45 +351,67 @@ const peopleFor=(fn)=>Object.entries(state.all).filter(([id,r])=>fn(r||{})).map(
 const nm=id=>id===state.me?'You':(state.names[id]||'Someone');
 const nameList=ids=>ids.map(nm).join(', ');
 
+const stat=id=>{const v=Object.values(state.all).map(r=>(r&&r.dates)||{}),c=k=>v.filter(d=>d[id]===k).length;return{y:c('yes'),m:c('maybe'),n:c('no')}};
+function bestWin(){
+ const ranked=WINS.map(w=>({w,...stat(w.id)})).map(o=>({...o,sc:o.y*2+o.m})).filter(o=>o.sc>0).sort((a,b)=>b.sc-a.sc||a.n-b.n);
+ if(!ranked.length)return null;
+ const top=ranked.filter(o=>o.sc===ranked[0].sc&&o.n===ranked[0].n);
+ return {top,all:ranked};
+}
 function renderWins(){
+ const bw=bestWin(),bestIds=bw?bw.top.map(o=>o.w.id):[];
+ const bl=document.getElementById('best');
+ if(!bw)bl.innerHTML='<span class="small">Best overlap shows up here once people vote. Ties go to the dates with fewer No votes.</span>';
+ else bl.innerHTML=bw.top.length===1?`Best overlap so far: <b>${esc(bw.top[0].w.d)}</b> (${bw.top[0].y} yes, ${bw.top[0].m} maybe, ${bw.top[0].n} no)`:`Tied for best: <b>${esc(bw.top.map(o=>o.w.d).join(' and '))}</b> (${bw.top[0].y} yes, ${bw.top[0].m} maybe, ${bw.top[0].n} no each)`;
  const ae=document.activeElement,fid=ae&&ae.dataset&&ae.dataset.c,ss=fid?ae.selectionStart:0,se=fid?ae.selectionEnd:0;
  const total=Math.max(1,Object.keys(state.all).length);
  document.getElementById('wins').innerHTML=WINS.map(w=>{
   const v=state.mine.dates[w.id]||'';
   const y=peopleFor(r=>(r.dates||{})[w.id]==='yes'),m=peopleFor(r=>(r.dates||{})[w.id]==='maybe');
   const tags=w.t.filter(x=>x!=='hot').map(x=>`<span class="tag${w.t.includes('hot')?' hot':''}">${esc(x)}</span>`).join('');
-  return `<article class="win"><div><div class="d">${esc(w.d)}, 2027</div><div style="margin-top:6px">${tags}</div></div>
-   <div style="font-size:15px">${esc(w.on)}</div>
+  return `<article class="win${bestIds.includes(w.id)?' best':''}">${bestIds.includes(w.id)?`<span class="badge">${bw.top.length>1?'Tied for best':'Best overlap'}</span>`:''}<div><div class="d">${esc(w.d)}</div><div style="margin-top:6px">${tags}</div></div>
+   <div class="desc" style="font-size:15px">${esc(w.on)}</div>
    <div class="vote" role="group" aria-label="Your vote for ${esc(w.d)}">${['yes','maybe','no'].map(k=>`<button data-w="${w.id}" data-v="${k}" aria-pressed="${v===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
    <div class="bar" aria-hidden="true"><i class="y" style="width:${y.length/total*100}%"></i><i class="m" style="width:${m.length/total*100}%"></i></div>
    <div class="names">${y.length?'Yes: '+esc(nameList(y)):''}${y.length&&m.length?' · ':''}${m.length?'Maybe: '+esc(nameList(m)):''}${!y.length&&!m.length?'No votes yet':''}</div>
    <div class="cmts">${Object.entries(state.all).filter(([id,r])=>id!==state.me&&r&&r.dateNotes&&r.dateNotes[w.id]).map(([id,r])=>`<p><b>${esc(nm(id))}:</b> ${esc(String(r.dateNotes[w.id]).slice(0,280))}</p>`).join('')}</div>
    <label class="small" for="c-${w.id}">Your comment on these dates</label>
-   <input class="cin" id="c-${w.id}" data-c="${w.id}" maxlength="280" placeholder="e.g. Can only do Thu–Mon, cheap flights here…" value="${esc((state.mine.dateNotes||{})[w.id]||'')}"></article>`}).join('');
+   <input class="cin" id="c-${w.id}" data-c="${w.id}" maxlength="280" placeholder="e.g. Can only do Thu to Mon" value="${esc((state.mine.dateNotes||{})[w.id]||'')}"></article>`}).join('');
  if(fid){const el=document.getElementById('c-'+fid);if(el){el.focus();try{el.setSelectionRange(ss,se)}catch(_){}}}
 }
-function cards(list,el,filter){
- document.getElementById(el).innerHTML=list.filter(filter||(()=>true)).map(x=>{
+function cards(list,el,filter,limit){
+ document.getElementById(el).innerHTML=list.filter(filter||(()=>true)).slice(0,limit||9999).map(x=>{
   const on=!!state.mine.likes[x.id],who=peopleFor(r=>(r.likes||{})[x.id]);
   return `<article class="item"><div><h3>${x.u&&x.u.startsWith('https://')?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`:esc(x.n)}</h3><div class="meta">${esc(x.v)}</div><p>${esc(x.p)}</p>${x.m?`<div class="meta" style="margin-top:4px">${esc(x.m)}</div>`:''}</div>
   <button class="heart" data-like="${x.id}" aria-pressed="${on}" aria-label="Heart ${esc(x.n)}">♥ ${who.length||''}</button>
   <div class="who-likes">${who.length?esc(nameList(who)):''}</div></article>`}).join('');
 }
-let genre='all';
+let genre='all',actG='all',actAll=false;
 function renderAll(){
  renderWins();
  cards(EVENTS,'events',e=>genre==='all'||e.g.includes(genre));
+ renderActs();
  cards(BOATS,'boatList');cards(STAYS,'stayList');
- renderTally();renderWho();
+ renderTally();renderWho();renderPlan();updFly();
+}
+function renderActs(){
+ const f=a=>actG==='all'||a.g.includes(actG),total=ACTS.filter(f).length,lim=(actG==='all'&&!actAll)?9:9999;
+ cards(ACTS,'actList',f,lim);
+ const m=document.getElementById('actMore');
+ if(actG==='all'&&total>9){m.hidden=false;m.textContent=actAll?'Show fewer':'Show all '+total}else m.hidden=true;
 }
 function top(list,n){return list.map(x=>({x,c:peopleFor(r=>(r.likes||{})[x.id]).length})).filter(o=>o.c).sort((a,b)=>b.c-a.c).slice(0,n)}
 function renderTally(){
  const ws=WINS.map(w=>({w,s:peopleFor(r=>(r.dates||{})[w.id]==='yes').length*2+peopleFor(r=>(r.dates||{})[w.id]==='maybe').length})).sort((a,b)=>b.s-a.s);
+ const maxS=Math.max(1,...ws.map(o=>o.s));
+ const voters=Object.keys(state.all).length;
+ const bars=ws.filter(o=>o.s).slice(0,3).map(o=>`<div class="tb"><div class="tbh"><span>${esc(o.w.d)}</span><span>${o.s} pts</span></div><div class="tbt"><i style="width:${Math.round(o.s/maxS*100)}%"></i></div></div>`).join('')||'<p class="small">No date votes yet</p>';
+ const nights=top(EVENTS,3).map(o=>`<div class="tn"><span>${esc(o.x.n)}</span><span>♥ ${o.c}</span></div>`).join('')||'<p class="small">No hearts yet</p>';
+ document.getElementById('tallyHero').innerHTML=`<h2>Where it stands</h2><div class="small" style="margin-bottom:14px">${voters} ${voters===1?'person has':'people have'} voted</div>${bars}<div class="th">Top club nights</div>${nights}`;
  const block=(t,items)=>`<div class="tcard"><h3>${t}</h3>${items.length?`<ol>${items.join('')}</ol>`:'<p class="small">Nothing yet</p>'}</div>`;
- document.getElementById('tallyBox').innerHTML=
-  block('Dates',ws.filter(o=>o.s).slice(0,3).map(o=>`<li>${esc(o.w.d)} <span class="small">(${o.s} pts)</span></li>`))+
-  block('Club nights',top(EVENTS,4).map(o=>`<li>${esc(o.x.n)} <span class="small">♥ ${o.c}</span></li>`))+
+ document.getElementById('tallyMore').innerHTML=
   block('Boats & water',top(BOATS,3).map(o=>`<li>${esc(o.x.n)} <span class="small">♥ ${o.c}</span></li>`))+
+  block('Daytime',top(ACTS,3).map(o=>`<li>${esc(o.x.n)} <span class="small">♥ ${o.c}</span></li>`))+
   block('Stays',top(STAYS,3).map(o=>`<li>${esc(o.x.n)} <span class="small">♥ ${o.c}</span></li>`));
  const notes=Object.entries(state.all).filter(([id,r])=>id!==state.me&&r&&r.note);
  document.getElementById('notes').innerHTML=notes.map(([id,r])=>`<p><b>${esc(nm(id))}:</b> ${esc(r.note)}</p>`).join('');
@@ -303,7 +445,9 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.w){const cur=state.mine.dates[b.dataset.w];state.mine.dates[b.dataset.w]=cur===b.dataset.v?'':b.dataset.v;save()}
  else if(b.dataset.like){const k=b.dataset.like;if(state.mine.likes[k])delete state.mine.likes[k];else state.mine.likes[k]=true;save()}
- else if(b.dataset.g){genre=b.dataset.g;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards(EVENTS,'events',ev=>genre==='all'||ev.g.includes(genre))}
+ else if(b.dataset.g){genre=b.dataset.g;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards(EVENTS,'events',ev=>genre==='all'||ev.g.includes(genre))}
+ else if(b.dataset.ag){actG=b.dataset.ag;actAll=false;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderActs()}
+ else if(b.id==='actMore'){actAll=!actAll;renderActs()}
 });
 const noteEl=document.getElementById('note');
 document.getElementById('wins').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;state.mine.dateNotes=state.mine.dateNotes||{};const v=e.target.value.slice(0,280);if(v)state.mine.dateNotes[k]=v;else delete state.mine.dateNotes[k];save()});
@@ -321,6 +465,78 @@ document.getElementById('claim').addEventListener('change',e=>{
  state.me=id;LS.set('ibz_id',id);state.myName=state.names[id]||'';LS.set('ibz_name',state.myName);nameIn.value=state.myName;
  state.mine=JSON.parse(JSON.stringify(state.all[id]));noteEl.value=state.mine.note||'';renderAll();
 });
+
+/* ---- countdown, copy link ---- */
+{const d=Math.ceil((new Date('2027-09-02T00:00:00')-new Date())/86400000),el=document.getElementById('cd');
+ el.textContent=d>1?d+' days to go':d===1?'1 day to go':'';el.hidden=d<1}
+document.getElementById('copyLink').addEventListener('click',e=>{
+ const b=e.currentTarget,url=location.href.split('#')[0],done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1500)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,()=>{});
+ else{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(_){}t.remove()}
+});
+/* ---- window pickers ---- */
+const bestId=()=>{const b=bestWin();return b?b.top[0].w.id:'w1'};
+const winOpts=sel=>{sel.innerHTML='<option value="">Best overlap so far</option>'+WINS.map(w=>`<option value="${w.id}">${esc(w.d)}</option>`).join('')};
+const flyWin=document.getElementById('flyWin'),planWin=document.getElementById('planWin');winOpts(flyWin);winOpts(planWin);
+const effWin=v=>WINS.find(w=>w.id===(v||bestId()));
+/* ---- flights ---- */
+const fromAp=document.getElementById('fromAp');fromAp.value=LS.get('ibz_ap')||'';
+function updFly(){
+ const ap=fromAp.value.trim().toUpperCase(),w=effWin(flyWin.value),ok=/^[A-Z]{3}$/.test(ap);
+ const g=document.getElementById('gf'),k=document.getElementById('ky');
+ g.href=ok?'https://www.google.com/travel/flights?q='+encodeURIComponent(`Flights from ${ap} to IBZ on ${w.s} through ${w.e}`):'#';
+ k.href=ok?`https://www.kayak.com/flights/${ap}-IBZ/${w.s}/${w.e}`:'#';
+ for(const a of [g,k]){a.style.opacity=ok?1:.45;a.style.pointerEvents=ok?'auto':'none';a.setAttribute('aria-disabled',String(!ok))}
+}
+fromAp.addEventListener('input',()=>{fromAp.value=fromAp.value.replace(/[^a-zA-Z]/g,'').toUpperCase();LS.set('ibz_ap',fromAp.value);updFly()});
+flyWin.addEventListener('change',updFly);
+/* ---- budget ---- */
+const BF=['ppl','n','stay','boat','club','food','fly'],bi=k=>document.getElementById('b_'+k);
+{let saved={};try{saved=JSON.parse(LS.get('ibz_budget')||'{}')}catch(_){}
+ if(!saved.ppl)saved.ppl=6;if(!saved.n)saved.n=6;
+ BF.forEach(k=>{if(saved[k]!==undefined)bi(k).value=saved[k]})}
+function calcBudget(){
+ const v=k=>Math.max(0,parseFloat(bi(k).value)||0),ppl=Math.max(1,v('ppl')),n=v('n');
+ const stayPP=v('stay')*n/ppl,pp=stayPP+v('boat')/ppl+v('club')+v('food')*n+v('fly');
+ const f=x=>Math.round(x).toLocaleString();
+ document.getElementById('o_pp').textContent=f(pp);document.getElementById('o_all').textContent=f(pp*ppl);document.getElementById('o_stay').textContent=f(stayPP);
+ const o={};BF.forEach(k=>o[k]=bi(k).value);LS.set('ibz_budget',JSON.stringify(o));
+}
+BF.forEach(k=>bi(k).addEventListener('input',calcBudget));calcBudget();
+/* ---- shared itinerary ---- */
+state.plan={win:'',d:{}};let planT=null,planKey='';
+const FREE=[{id:'x1',n:'Beach day'},{id:'x2',n:'Long lunch'},{id:'x3',n:'Rest day'},{id:'x4',n:'Travel day'},{id:'x5',n:'Boat day'},{id:'x6',n:'Club night (lineup TBA)'},{id:'x7',n:'Sunset spot'}];
+const PLAN_LIVE=false;
+const itemById=id=>EVENTS.find(x=>x.id===id)||BOATS.find(x=>x.id===id)||ACTS.find(x=>x.id===id)||FREE.find(x=>x.id===id);
+const cleanPlan=r=>{const o={win:'',d:{}};if(r&&typeof r==='object'){if(WINS.some(w=>w.id===r.win))o.win=r.win;if(r.d&&typeof r.d==='object')for(const[k,a]of Object.entries(r.d))if(Array.isArray(a))o.d[k]=a.filter(id=>itemById(id)).slice(0,8)}return o};
+function renderPlan(force){
+ const heartKey=EVENTS.concat(BOATS,ACTS).map(x=>peopleFor(r=>(r.likes||{})[x.id]).length).join(),key=JSON.stringify([state.plan,bestId(),heartKey]);
+ if(!force&&key===planKey)return;planKey=key;
+ planWin.value=state.plan.win;
+ const w=effWin(state.plan.win),days=[];
+ const DEMO=[['x4'],['x1','x2'],['x5'],['x7','x6'],['x1','x2'],['x6'],['x4']];
+ for(let t=new Date(w.s+'T12:00:00'),end=new Date(w.e+'T12:00:00');t<=end;t=new Date(t.getTime()+864e5))days.push(new Date(t));
+ const hearted=EVENTS.concat(BOATS,ACTS).map(x=>({x,c:peopleFor(r=>(r.likes||{})[x.id]).length})).filter(o=>o.c).sort((a,b)=>b.c-a.c);
+ const opt=x=>`<option value="${x.id}">${esc(x.n)}${x.v&&x.g&&x.id[0]==='e'?' ('+esc(x.v)+')':''}</option>`;
+ const opts='<option value="">+ Add</option>'+(hearted.length?`<optgroup label="Hearted by the group">${hearted.map(o=>opt(o.x)+'').join('')}</optgroup>`:'')+`<optgroup label="Club nights">${EVENTS.map(opt).join('')}</optgroup><optgroup label="Boats and water">${BOATS.map(opt).join('')}</optgroup><optgroup label="Daytime">${ACTS.map(opt).join('')}</optgroup><optgroup label="Anything else">${FREE.map(opt).join('')}</optgroup>`;
+ document.getElementById('days').innerHTML=days.map((d,i)=>{
+  const k=w.id+':'+i,items=PLAN_LIVE?(state.plan.d[k]||[]):(DEMO[i]||[]);
+  return `<div class="day plan"><h3>${d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</h3>
+   <ul>${items.map((id,j)=>`<li><span>${esc(itemById(id).n)}</span>${PLAN_LIVE?`<button type="button" data-rm="${k}|${j}" aria-label="Remove ${esc(itemById(id).n)}">×</button>`:''}</li>`).join('')}</ul>
+   <select data-add="${k}" ${PLAN_LIVE?'':'disabled '}aria-label="Add to ${d.toLocaleDateString('en-US',{weekday:'long'})}">${PLAN_LIVE?opts:'<option>+ Add</option>'}</select></div>`}).join('');
+}
+function savePlan(){
+ if(!PLAN_LIVE)return;
+ renderPlan(true);if(!state.live||!sb)return;
+ clearTimeout(planT);
+ planT=setTimeout(async()=>{
+  const {error}=await sb.from('votes').upsert({id:'__plan',name:'Shared itinerary',dates:{},likes:state.plan,date_notes:{},note:'',updated_at:new Date().toISOString()});
+  planT=null;if(error)document.getElementById('status').textContent='Could not save the plan just now. Try again.';
+ },600);
+}
+document.getElementById('days').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.add;if(!k||!e.target.value)return;(state.plan.d[k]=state.plan.d[k]||[]);if(state.plan.d[k].length<8)state.plan.d[k].push(e.target.value);savePlan()});
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button[data-rm]');if(!b)return;const[k,j]=b.dataset.rm.split('|');(state.plan.d[k]||[]).splice(+j,1);savePlan()});
+planWin.addEventListener('change',()=>{state.plan.win=planWin.value;savePlan()});
 renderAll();
 
 let sb=null;
@@ -328,9 +544,11 @@ async function load(){
  const {data,error}=await sb.from('votes').select('id,name,dates,likes,date_notes,note');
  if(error){document.getElementById('status').textContent='Could not load votes right now. Retrying…';return}
  const all={};
- for(const r of data||[]){if(!r||!r.id)continue;all[r.id]={dates:r.dates||{},likes:r.likes||{},note:String(r.note||''),dateNotes:(r.date_notes&&typeof r.date_notes==='object')?r.date_notes:{}};state.names[r.id]=String(r.name||'')}
+ let plan=null;
+ for(const r of data||[]){if(!r||!r.id)continue;if(r.id==='__plan'){plan=r.likes;continue}all[r.id]={dates:r.dates||{},likes:r.likes||{},note:String(r.note||''),dateNotes:(r.date_notes&&typeof r.date_notes==='object')?r.date_notes:{}};state.names[r.id]=String(r.name||'')}
  if(all[state.me]&&!saveT){state.mine=all[state.me];noteEl.value=state.mine.note||''}
  if(saveT||!all[state.me]&&Object.keys(state.mine.dates).length)all[state.me]=state.mine;
+ if(PLAN_LIVE&&!planT&&plan)state.plan=cleanPlan(plan);
  state.all=all;state.live=true;renderAll();
 }
 if(CFG_OK){
@@ -340,5 +558,57 @@ if(CFG_OK){
  setInterval(load,20000);
 }else{renderWho()}
 }
+
+/* ---------- map ---------- */
+const MAPCATS={club:['Clubs and venues','#ff5ea8'],day:['Beaches and views','#ffb347'],stay:['Stay areas','#5ec8ff'],hub:['Airport and towns','#b6f08a']};
+const PINS=[
+ {c:'club',n:'Pacha',a:38.9184,o:1.4433,t:'Ibiza Town, marina side'},
+ {c:'club',n:'Ushuaïa Ibiza',a:38.8843,o:1.4028,t:'Playa d\'en Bossa, open-air daytime shows'},
+ {c:'club',n:'Hï Ibiza',a:38.8861,o:1.4031,t:'Playa d\'en Bossa, on the former Space site'},
+ {c:'club',n:'DC10',a:38.8800,o:1.3917,t:'Next to the airport runway, Circoloco Mondays'},
+ {c:'club',n:'Amnesia',a:38.9478,o:1.4081,t:'San Rafael'},
+ {c:'club',n:'[UNVRS]',a:38.9547,o:1.4048,t:'San Rafael, former Privilege site'},
+ {c:'club',n:'528 Ibiza',a:38.9550,o:1.3350,t:'Benimussa hills above San Antonio (approximate)'},
+ {c:'day',n:'Cala Comte',a:38.9625,o:1.2203,t:'West coast beach, sunset spot'},
+ {c:'day',n:'Torre des Savinar (Es Vedrà viewpoint)',a:38.8660,o:1.2320,t:'Clifftop view of Es Vedrà (approximate)'},
+ {c:'day',n:'Ses Salines beach',a:38.8420,o:1.3858,t:'South coast, beach clubs and dunes'},
+ {c:'day',n:'Playa d\'en Bossa beach',a:38.8838,o:1.4059,t:'Longest beach on the island'},
+ {c:'stay',n:'Stay area: Ibiza Town and Playa d\'en Bossa',a:38.9000,o:1.4150,t:'Central base, short taxi to most clubs (approximate)'},
+ {c:'stay',n:'Stay area: San Antonio',a:38.9808,o:1.3006,t:'Sunsets and lower prices'},
+ {c:'stay',n:'Stay area: Santa Eulalia',a:38.9847,o:1.5334,t:'Calmer, east coast'},
+ {c:'hub',n:'Ibiza Airport (IBZ)',a:38.8728,o:1.3758,t:'Arrivals'},
+ {c:'hub',n:'Ibiza Town (Dalt Vila)',a:38.9067,o:1.4370,t:'Old town and port (approximate)'}
+];
+function initMap(){
+ const box=document.getElementById('mapBox'),key=document.getElementById('mapKey');
+ if(!box||!key)return;
+ if(typeof L==='undefined'){box.innerHTML='<p class="mapfail">The map could not load. The pins are still listed in the sections above.</p>';return}
+ const map=L.map(box,{scrollWheelZoom:false}).setView([38.94,1.42],10);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ const layers={};
+ Object.keys(MAPCATS).forEach(k=>{layers[k]=L.layerGroup().addTo(map);
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','true');
+  b.innerHTML='<i style="background:'+MAPCATS[k][1]+'"></i>'+MAPCATS[k][0];
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?layers[k].addTo(map):map.removeLayer(layers[k])};
+  key.appendChild(b)});
+ PINS.forEach(p=>{
+  const icon=L.divIcon({className:'',html:'<div class="pin" style="background:'+MAPCATS[p.c][1]+'"></div>',iconSize:[16,16],iconAnchor:[8,8]});
+  const q='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n.replace(/^Stay area: /,'')+' Ibiza');
+  const d=document.createElement('div');const bb=document.createElement('b');bb.textContent=p.n;d.appendChild(bb);
+  d.appendChild(document.createTextNode(p.t));d.appendChild(document.createElement('br'));
+  const l=document.createElement('a');l.href=q;l.target='_blank';l.rel='noopener';l.textContent='Open in Google Maps';d.appendChild(l);
+  L.marker([p.a,p.o],{icon,title:p.n,alt:p.n}).bindPopup(d).addTo(layers[p.c])});
+ map.on('focus',()=>map.scrollWheelZoom.enable());map.on('blur',()=>map.scrollWheelZoom.disable());
+ setTimeout(()=>map.invalidateSize(),300);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMap);else initMap();
+
+/* ---------- active nav highlight ---------- */
+(function(){const links=[...document.querySelectorAll('.sbar nav a[href^="#"]')];
+ const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ function upd(){let cur=null;const y=window.innerHeight*0.3;secs.forEach(sec=>{if(sec.getBoundingClientRect().top<=y)cur=sec.id});
+  links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);
+   if(on){const n=a.parentElement;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}})}
+ window.addEventListener('scroll',upd,{passive:true});upd()})();
 </script>
 </body></html>
