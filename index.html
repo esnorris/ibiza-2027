@@ -98,7 +98,7 @@ section[id]{scroll-margin-top:60px}
   <div class="facts"><span>~6 nights</span><span>Sept highs ~82°F</span><span>Sea ~77°F</span></div>
 </header>
   <aside class="heroCard" aria-label="Where it stands"><div id="tallyHero"></div></aside></div>
-<div class="sbar"><nav aria-label="Sections"><a href="#dates">Dates</a><a href="#music">Music</a><a href="#daytime">Daytime</a><a href="#boats">Boats</a><a href="#stay">Stay</a><a href="#map">Map</a><a href="#plan">Plan (soon)</a><a href="#costs">Flights &amp; costs</a><a href="#tally">Notes</a></nav></div>
+<div class="sbar"><nav aria-label="Sections"><a href="#dates">Dates</a><a href="#music">Music</a><a href="#boats">Boats</a><a href="#stay">Stay</a><a href="#daytime">Daytime</a><a href="#map">Map</a><a href="#plan">Plan (soon)</a><a href="#costs">Flights &amp; costs</a><a href="#tally">Notes</a></nav></div>
 
 <style>
 .intro{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding:28px max(5vw,16px);border-bottom:1px solid var(--line)}
@@ -121,6 +121,7 @@ section[id]{scroll-margin-top:60px}
 .win .desc{color:var(--mute);flex:1}
 .win.best{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .badge{align-self:flex-start;background:var(--acc);color:var(--accfg);font-weight:700;font-size:13px;padding:3px 10px;text-transform:uppercase;letter-spacing:.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.tag{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--mute);white-space:nowrap}
 .more{min-height:44px;padding:0 22px;border:1px solid var(--text);background:transparent;color:var(--text);font-weight:600;margin-top:16px}.more:hover{border-color:var(--acc);color:var(--acc)}
 .bestline{margin:0 0 18px;font-weight:600}.bestline b{color:var(--acc)}
 .win .d{font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;text-transform:uppercase}
@@ -185,14 +186,6 @@ section[id]{scroll-margin-top:60px}
     <form class="sform" data-kind="artist" hidden><input name="n" maxlength="80" placeholder="Artist or party name" aria-label="Name" required><input name="u" type="url" maxlength="400" placeholder="Link (https://...)" aria-label="Link" required><button type="submit">Add</button><button type="button" data-cancel>Cancel</button><p class="small sfmsg" role="status"></p></form></div>
 </div></section>
 
-<section class="band" id="daytime"><div class="wrap">
-  <h2>Daytime in Ibiza</h2>
-  <p class="lede">Ideas for the in-between days.</p>
-  <div class="filters" id="actFilters" role="group" aria-label="Filter daytime activities"><button type="button" data-ag="all" aria-pressed="true">All</button><button type="button" data-ag="beach" aria-pressed="false">Beaches</button><button type="button" data-ag="food" aria-pressed="false">Food and lunch</button><button type="button" data-ag="sunset" aria-pressed="false">Sunset</button><button type="button" data-ag="market" aria-pressed="false">Markets and town</button><button type="button" data-ag="hike" aria-pressed="false">Hikes</button><button type="button" data-ag="water" aria-pressed="false">Water</button><button type="button" data-ag="wellness" aria-pressed="false">Wellness</button></div>
-  <div class="list" id="actList"></div>
-  <button type="button" class="more" id="actMore" hidden></button>
-</div></section>
-
 <section class="band" id="boats"><div class="wrap">
   <h2>Boats, decks and water</h2>
   <p class="lede">Yes, you can DJ on a boat. Several private charters rent Pioneer gear and take a USB, or let you bring your own DJ. Day trips stop for swimming, paddleboards and snorkelling.</p>
@@ -207,7 +200,13 @@ section[id]{scroll-margin-top:60px}
   <div class="list" id="stayList"></div>
   <div class="sugg"><button type="button" class="more" data-open="stay">+ Suggest a place to stay</button>
     <form class="sform" data-kind="stay" hidden><input name="n" maxlength="80" placeholder="Hotel, villa or Airbnb name" aria-label="Name" required><input name="u" type="url" maxlength="400" placeholder="Link (https://...)" aria-label="Link" required><button type="submit">Add</button><button type="button" data-cancel>Cancel</button><p class="small sfmsg" role="status"></p></form></div>
-  <p class="small" style="margin-top:12px">Budget assumption: about $150 to $250 per person per night. The Balearic tourist tax is about €2.20 per person per night (May to Oct) on top. Check minimum stays on villa listings.</p>
+</div></section>
+
+<section class="band" id="daytime"><div class="wrap">
+  <h2>Daytime in Ibiza</h2>
+  <p class="lede">Ideas for the in-between days.</p>
+  <div class="filters" id="actFilters" role="group" aria-label="Filter daytime activities"><button type="button" data-ag="all" aria-pressed="true">All</button><button type="button" data-ag="beach" aria-pressed="false">Beaches</button><button type="button" data-ag="food" aria-pressed="false">Food and lunch</button><button type="button" data-ag="sunset" aria-pressed="false">Sunset</button><button type="button" data-ag="market" aria-pressed="false">Markets and town</button><button type="button" data-ag="hike" aria-pressed="false">Hikes</button><button type="button" data-ag="water" aria-pressed="false">Water</button><button type="button" data-ag="wellness" aria-pressed="false">Wellness</button></div>
+  <div class="list" id="actList"></div>
 </div></section>
 
 <section class="band" id="map"><div class="wrap">
@@ -390,14 +389,20 @@ function renderWins(){
    <input class="cin" id="c-${w.id}" data-c="${w.id}" maxlength="280" placeholder="e.g. Can only do Thu to Mon" value="${esc((state.mine.dateNotes||{})[w.id]||'')}"></article>`}).join('');
  if(fid){const el=document.getElementById('c-'+fid);if(el){el.focus();try{el.setSelectionRange(ss,se)}catch(_){}}}
 }
+const MOB=matchMedia('(max-width:700px)'),expanded={},LIMITS={events:[9999,6],actList:[9,6],boatList:[9999,4],stayList:[9999,4]};
+const TAGS={beach:'\u{1F3D6} Beach',food:'\u{1F37D} Food',hike:'\u{1F97E} Hike',market:'\u{1F6CD} Market',sunset:'\u{1F305} Sunset',water:'\u{1F30A} Water',wellness:'\u{1F9D8} Wellness'};
 function cards(list,el,filter,limit){
- document.getElementById(el).innerHTML=list.filter(filter||(()=>true)).slice(0,limit||9999).map(x=>{
+ const allI=list.filter(filter||(()=>true)),L=LIMITS[el],lim=L?(MOB.matches?L[1]:L[0]):9999,shown=expanded[el]?allI.length:Math.min(allI.length,lim);
+ const host=document.getElementById(el);let tg=document.getElementById(el+'Toggle');
+ if(!tg){tg=document.createElement('button');tg.type='button';tg.className='more';tg.id=el+'Toggle';tg.dataset.toggle=el;host.after(tg)}
+ if(allI.length>lim){tg.hidden=false;tg.textContent=expanded[el]?'Show fewer':'Show all '+allI.length}else tg.hidden=true;
+ host.innerHTML=allI.slice(0,shown).map(x=>{
   const on=!!state.mine.likes[x.id],who=peopleFor(r=>(r.likes||{})[x.id]);
-  return `<article class="item"><div><h3>${x.u&&x.u.startsWith('https://')?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`:esc(x.n)}</h3><div class="meta">${esc(x.v)}</div><p>${esc(x.p)}</p>${x.m?`<div class="meta" style="margin-top:4px">${esc(x.m)}</div>`:''}${PINBY[x.id]?`<div><button type="button" class="del" data-pin="${esc(PINBY[x.id])}">\u{1F4CD} View on map</button></div>`:''}${x.sub&&x.o===state.me?`<div><button type="button" class="del" data-del="${esc(x.id)}">Remove my suggestion</button></div>`:''}</div>
+  return `<article class="item"><div><h3>${x.u&&x.u.startsWith('https://')?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`:esc(x.n)}</h3><div class="meta">${esc(x.v)}</div>${el==='actList'&&x.g?`<div class="tags">${x.g.filter(g=>TAGS[g]).map(g=>`<span class="tag">${TAGS[g]}</span>`).join('')}</div>`:''}<p>${esc(x.p)}</p>${x.m?`<div class="meta" style="margin-top:4px">${esc(x.m)}</div>`:''}${PINBY[x.id]?`<div><button type="button" class="del" data-pin="${esc(PINBY[x.id])}">\u{1F4CD} View on map</button></div>`:''}${x.sub&&x.o===state.me?`<div><button type="button" class="del" data-del="${esc(x.id)}">Remove my suggestion</button></div>`:''}</div>
   <button class="heart" data-like="${x.id}" aria-pressed="${on}" aria-label="Heart ${esc(x.n)}">♥ ${who.length||''}</button>
   <div class="who-likes">${who.length?esc(nameList(who)):''}</div></article>`}).join('');
 }
-let genre='all',actG='all',actAll=false;
+let genre='all',actG='all';MOB.addEventListener('change',()=>renderAll());
 function renderAll(){
  renderWins();
  cards(EVENTS,'events',e=>genre==='all'||e.g.includes(genre));
@@ -406,10 +411,8 @@ function renderAll(){
  renderTally();renderWho();renderPlan();updFly();
 }
 function renderActs(){
- const f=a=>actG==='all'||a.g.includes(actG),total=ACTS.filter(f).length,lim=(actG==='all'&&!actAll)?9:9999;
- cards(ACTS,'actList',f,lim);
- const m=document.getElementById('actMore');
- if(actG==='all'&&total>9){m.hidden=false;m.textContent=actAll?'Show fewer':'Show all '+total}else m.hidden=true;
+ const f=a=>actG==='all'||a.g.includes(actG);
+ cards(ACTS,'actList',f);
 }
 function top(list,n){return list.map(x=>({x,c:peopleFor(r=>(r.likes||{})[x.id]).length})).filter(o=>o.c).sort((a,b)=>b.c-a.c).slice(0,n)}
 function renderTally(){
@@ -456,9 +459,9 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.w){const cur=state.mine.dates[b.dataset.w];state.mine.dates[b.dataset.w]=cur===b.dataset.v?'':b.dataset.v;save()}
  else if(b.dataset.like){const k=b.dataset.like;if(state.mine.likes[k])delete state.mine.likes[k];else state.mine.likes[k]=true;save()}
- else if(b.dataset.g){genre=b.dataset.g;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards(EVENTS,'events',ev=>genre==='all'||ev.g.includes(genre))}
- else if(b.dataset.ag){actG=b.dataset.ag;actAll=false;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderActs()}
- else if(b.id==='actMore'){actAll=!actAll;renderActs()}
+ else if(b.dataset.g){genre=b.dataset.g;expanded.events=false;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards(EVENTS,'events',ev=>genre==='all'||ev.g.includes(genre))}
+ else if(b.dataset.ag){actG=b.dataset.ag;expanded.actList=false;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderActs()}
+ else if(b.dataset.toggle){expanded[b.dataset.toggle]=!expanded[b.dataset.toggle];renderAll()}
 });
 const noteEl=document.getElementById('note');
 document.getElementById('wins').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;state.mine.dateNotes=state.mine.dateNotes||{};const v=e.target.value.slice(0,280);if(v)state.mine.dateNotes[k]=v;else delete state.mine.dateNotes[k];save()});
