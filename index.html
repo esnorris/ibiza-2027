@@ -778,7 +778,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function hit(e,sel){return e.target.closest&&e.target.closest(sel)}
  document.addEventListener('click',function(e){
   var b=hit(e,'button');
-  if(b&&b.dataset&&b.dataset.w&&b.getAttribute('aria-pressed')!=='true'){votes++;reveal('i',false,anchor);if(votes>=2)reveal('b',false,anchor)}   // 1st and 2nd date vote
+  if(b&&b.dataset&&b.dataset.w&&b.getAttribute('aria-pressed')!=='true'){votes++;reveal('i',false,anchor);if(votes>=4)reveal('b',false,anchor)}   // 1st and 2nd date vote
   if(b&&b.classList.contains('heart')&&b.getAttribute('aria-pressed')==='false')reveal('d',false,anchor);   // heart a card
   if(b&&b.id==='copyLink')reveal('c',false,anchor);   // share icon
   if(b&&b.dataset&&b.dataset.g&&b.dataset.g!=='all')reveal('e',false,anchor);   // pick a music genre
