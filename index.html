@@ -102,7 +102,7 @@ section[id]{scroll-margin-top:60px}
 .nameform button{min-height:44px;padding:0 22px;border:0;background:var(--acc);color:var(--accfg);font-weight:700}
 </style>
 <section class="intro">
-  <div><p>Beaches, long lunches, boats, and a couple of proper club nights. Vote on dates, heart what you want, and the tallies update for everyone.</p><ol class="how"><li>Add your name (no account needed).</li><li>Vote Yes, Maybe or No on each set of dates, and heart club nights, boats and stays.</li><li>Check back to see where everyone landed.</li></ol></div>
+  <div><p>Beaches, boats, and a couple proper club days / nights. Vote on dates and add a heart to whatever sounds fun. We can solidify plans as the 2027 shows get announced.</p><ol class="how"><li>Add your name (no account needed).</li><li>Vote Yes, Maybe or No on each set of dates, and heart club nights, boats and stays.</li><li>Check back to see where everyone landed.</li></ol></div>
   <div><div id="status">Connecting to the shared board…</div><div class="chips" id="voters"></div>
   <form id="nameForm" class="nameform"><label for="nameIn">Your name</label><input id="nameIn" maxlength="40" autocomplete="nickname" placeholder="e.g. Ethan" required><button type="submit">Save</button>
   <select id="claim" hidden aria-label="Already voted on another device? Pick your name"><option value="">Voted on another device?</option></select></form></div>
@@ -421,7 +421,7 @@ function renderWho(){
  document.getElementById('voters').innerHTML=ids.map(id=>`<span class="chip">${esc(nm(id))}</span>`).join('');
  const s=document.getElementById('status');
  if(!state.live){s.textContent=CFG_OK?'Connecting to the shared board…':'Shared voting is not set up yet (missing config.js). Your picks stay on this screen.';return}
- s.textContent=!state.myName?'Add your name to start voting. No account needed.':(ids.length?`${ids.length} ${ids.length===1?'person has':'people have'} voted. Changes save automatically.`:'Be the first to vote. Changes save automatically.');
+ s.textContent=!state.myName?'Add your name to start voting.':(ids.length?`${ids.length} ${ids.length===1?'person has':'people have'} voted. Changes save automatically.`:'Be the first to vote. Changes save automatically.');
  const cl=document.getElementById('claim');
  const others=ids.filter(id=>id!==state.me&&state.names[id]);
  cl.hidden=!others.length;
