@@ -62,8 +62,9 @@ section[id]{scroll-margin-top:60px}
 @keyframes stkwig{0%{transform:rotate(var(--rot))}20%{transform:rotate(calc(var(--rot) + 14deg)) scale(1.08)}40%{transform:rotate(calc(var(--rot) - 12deg)) scale(1.08)}60%{transform:rotate(calc(var(--rot) + 8deg))}80%{transform:rotate(calc(var(--rot) - 5deg))}100%{transform:rotate(var(--rot))}}
 .stk.hid{display:none}.stk.hid.found{display:block;animation:stkpop .65s cubic-bezier(.3,1.5,.5,1)}
 @keyframes stkpop{0%{transform:rotate(var(--rot)) scale(0);opacity:0}60%{transform:rotate(calc(var(--rot) + 10deg)) scale(1.2);opacity:1}100%{transform:rotate(var(--rot)) scale(1)}}
-#stkToast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:70;display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--acc);color:var(--text);padding:8px 16px 8px 8px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
-#stkToast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#stkToast button{margin-left:6px;min-height:36px;padding:0 12px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;font-size:13px}#stkToast img{height:44px;width:auto}
+.stkhint{position:fixed;left:0;top:0;width:max-content;max-width:calc(100vw - 16px);z-index:75;display:flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--acc);padding:5px 12px 5px 5px;font-size:13px;font-weight:600;color:var(--text);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:stkhp .35s cubic-bezier(.3,1.5,.5,1);transition:opacity .4s}.stkhint img{height:40px;width:auto;flex:none}.stkhint small{display:block;font-weight:500;color:var(--mute);font-size:12px}.stkhint.out{opacity:0}
+@keyframes stkhp{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.stkhint{animation:none}}
 .stkcount{display:inline-block;margin-top:8px}.stkclear{min-height:44px;margin:6px 0 0;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:13px}.srcs{margin-top:14px}.stkclear:hover{color:var(--text);border-color:var(--mute)}
 .cfi{position:fixed;width:8px;height:12px;z-index:60;pointer-events:none;border-radius:1px}
 @media(max-width:700px){.stk{width:calc(var(--w)*.62)!important;top:calc(var(--w)*-.26);right:calc(var(--r) + 2%)}}
@@ -178,6 +179,17 @@ section[id]{scroll-margin-top:60px}
 .day select{width:100%;font-size:15px}
 .note{width:100%;min-height:90px;border:1px solid var(--line);padding:10px;background:var(--surf);color:var(--text);border-radius:0}
 </style>
+<script>try{if(localStorage.getItem('ibz_name'))document.documentElement.classList.add('named')}catch(e){}</script>
+<style>
+#gateVeil{display:none}
+html:not(.named) #gateWrap{position:relative;max-height:62vh;overflow:hidden}
+html:not(.named) #gated{filter:blur(6px);opacity:.55;user-select:none}
+html:not(.named) .sbar nav{opacity:.45}
+html:not(.named) #gateVeil{display:flex;position:absolute;inset:0;align-items:flex-start;justify-content:center;padding:36px 16px 0;background:linear-gradient(to bottom,rgba(14,18,32,.15),var(--bg) 82%)}
+#gateVeil div{max-width:420px;background:var(--surf);border:1px solid var(--acc);padding:18px 22px;text-align:center}
+#gateVeil b{display:block;font-size:18px;margin-bottom:6px}#gateVeil span{color:var(--mute);font-size:15px}
+</style>
+<div id="gateWrap"><div id="gated">
 <section class="band" id="dates"><img class="stk hid" data-k="a" src="stickers/a.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:6%;--w:128px;--rot:-4deg"><img class="stk hid" data-k="i" src="stickers/i.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:19%;--w:118px;--rot:5deg"><div class="wrap">
   <h2>Pick our dates</h2>
   <p class="lede">Six windows running from Thursday to Wednesday (we can shift if needed).</p>
@@ -274,6 +286,9 @@ section[id]{scroll-margin-top:60px}
 <footer class="band small" style="border-top:1px solid var(--line)"><div class="wrap">Anyone with this link can vote, so keep it in the group chat.<br><span class="stkcount" id="stkCount"></span> <button type="button" id="stkClear" class="stkclear">Clear stickers</button>
 <div class="srcs">Event info from 2026 listings on Resident Advisor, Ibiza Spotlight, ticketsibiza.com, DJ Mag, Ibiza Rocks and venue sites. Boat details from TicketMarketIbiza, SamBoat and Click&amp;Boat listings. Daytime ideas from Ibiza Spotlight, Spain.info, Komoot, Civitatis, Clubtickets, Barcelo and venue sites. Stays from Airbnb, Vrbo, Expedia and hotel sites. Event dates and prices last checked Dec 4, 2026. Check every price and date before booking.</div>
 </div></footer>
+</div>
+<div id="gateVeil" role="status"><div><b>Add your name to unlock the planner</b><span>Type it in the box above and tap Save. It is how your votes and hearts get saved. Already voted on another device? Pick your name from the list there.</span></div></div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
@@ -393,20 +408,26 @@ function renderWins(){
    <input class="cin" id="c-${w.id}" data-c="${w.id}" maxlength="280" placeholder="e.g. Can only do Thu to Mon" value="${esc((state.mine.dateNotes||{})[w.id]||'')}"></article>`}).join('');
  if(fid){const el=document.getElementById('c-'+fid);if(el){el.focus();try{el.setSelectionRange(ss,se)}catch(_){}}}
 }
-const MOB=matchMedia('(max-width:700px)'),expanded={},LIMITS={events:[9999,6],actList:[9,6],boatList:[9999,4],stayList:[9999,4]};
+const expanded={},LIMITS={events:8,actList:6,boatList:4,stayList:4};
 const TAGS={beach:'\u{1F3D6} Beach',food:'\u{1F37D} Food',hike:'\u{1F97E} Hike',market:'\u{1F6CD} Market',sunset:'\u{1F305} Sunset',water:'\u{1F30A} Water',wellness:'\u{1F9D8} Wellness'};
 function cards(list,el,filter,limit){
- const allI=list.filter(filter||(()=>true)),L=LIMITS[el],lim=L?(MOB.matches?L[1]:L[0]):9999,shown=expanded[el]?allI.length:Math.min(allI.length,lim);
+ const allI=list.filter(filter||(()=>true)),lim=LIMITS[el]||9999;let vis=allI;
+ if(!expanded[el]&&allI.length>lim){
+  if(el==='events'){   // collapsed Music = 4 club nights + 4 artists (backfills if one side is short, e.g. under a genre filter)
+   const isA=x=>x.g.includes('artist'),cl=allI.filter(x=>!isA(x)),ar=allI.filter(isA);
+   let nc=Math.min(cl.length,4),na=Math.min(ar.length,4);nc=Math.min(cl.length,lim-na);na=Math.min(ar.length,lim-nc);
+   const keep=new Set(cl.slice(0,nc).concat(ar.slice(0,na)));vis=allI.filter(x=>keep.has(x))}
+  else vis=allI.slice(0,lim)}
  const host=document.getElementById(el);let tg=document.getElementById(el+'Toggle');
  if(!tg){tg=document.createElement('button');tg.type='button';tg.className='more';tg.id=el+'Toggle';tg.dataset.toggle=el;host.after(tg)}
  if(allI.length>lim){tg.hidden=false;tg.textContent=expanded[el]?'Show fewer':'Show all '+allI.length}else tg.hidden=true;
- host.innerHTML=allI.slice(0,shown).map(x=>{
+ host.innerHTML=vis.map(x=>{
   const on=!!state.mine.likes[x.id],who=peopleFor(r=>(r.likes||{})[x.id]);
   return `<article class="item"><div><h3>${x.u&&x.u.startsWith('https://')?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} ↗</a>`:esc(x.n)}</h3><div class="meta">${esc(x.v)}</div>${el==='actList'&&x.g?`<div class="tags">${x.g.filter(g=>TAGS[g]).map(g=>`<span class="tag">${TAGS[g]}</span>`).join('')}</div>`:''}<p>${esc(x.p)}</p>${x.m?`<div class="meta" style="margin-top:4px">${esc(x.m)}</div>`:''}${PINBY[x.id]?`<div><button type="button" class="del" data-pin="${esc(PINBY[x.id])}">\u{1F4CD} View on map</button></div>`:''}${x.sub&&x.o===state.me?`<div><button type="button" class="del" data-del="${esc(x.id)}">Remove my suggestion</button></div>`:''}</div>
   <button class="heart" data-like="${x.id}" aria-pressed="${on}" aria-label="Heart ${esc(x.n)}">♥ ${who.length||''}</button>
   <div class="who-likes">${who.length?esc(nameList(who)):''}</div></article>`}).join('');
 }
-let genre='all',actG='all';MOB.addEventListener('change',()=>renderAll());
+let genre='all',actG='all';
 function renderAll(){
  renderWins();
  cards(EVENTS,'events',e=>genre==='all'||e.g.includes(genre));
@@ -435,6 +456,7 @@ function renderTally(){
  document.getElementById('notes').innerHTML=notes.map(([id,r])=>`<p><b>${esc(nm(id))}:</b> ${esc(r.note)}</p>`).join('');
 }
 function renderWho(){
+ updLock();
  const ids=Object.keys(state.all);
  document.getElementById('voters').innerHTML=ids.map(id=>`<span class="chip">${esc(nm(id))}</span>`).join('');
  const s=document.getElementById('status');
@@ -465,7 +487,7 @@ document.addEventListener('click',e=>{
  else if(b.dataset.like){const k=b.dataset.like;if(state.mine.likes[k])delete state.mine.likes[k];else state.mine.likes[k]=true;save()}
  else if(b.dataset.g){genre=b.dataset.g;expanded.events=false;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards(EVENTS,'events',ev=>genre==='all'||ev.g.includes(genre))}
  else if(b.dataset.ag){actG=b.dataset.ag;expanded.actList=false;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderActs()}
- else if(b.dataset.toggle){expanded[b.dataset.toggle]=!expanded[b.dataset.toggle];renderAll()}
+ else if(b.dataset.toggle){const k=b.dataset.toggle,was=expanded[k];expanded[k]=!was;renderAll();if(was){const sec=document.getElementById(k).closest('section');if(sec)sec.scrollIntoView({block:'start'})}}
 });
 const noteEl=document.getElementById('note');
 document.getElementById('wins').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;state.mine.dateNotes=state.mine.dateNotes||{};const v=e.target.value.slice(0,280);if(v)state.mine.dateNotes[k]=v;else delete state.mine.dateNotes[k];save()});
@@ -475,6 +497,8 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:
 const newId=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+Date.now().toString(36)+Math.random().toString(36).slice(2);
 state.me=LS.get('ibz_id')||newId();LS.set('ibz_id',state.me);
 state.myName=LS.get('ibz_name')||'';
+function updLock(){const named=!!state.myName;document.documentElement.classList.toggle('named',named);const g=document.getElementById('gated'),sb=document.querySelector('.sbar');if(g)g.inert=!named;if(sb)sb.inert=!named}
+updLock();
 const nameIn=document.getElementById('nameIn');nameIn.value=state.myName;
 document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const v=nameIn.value.trim().slice(0,40);if(!v)return;state.myName=v;LS.set('ibz_name',v);state.names[state.me]=v;save()});
 document.getElementById('claim').addEventListener('change',e=>{
@@ -610,7 +634,7 @@ document.addEventListener('submit',async e=>{const f=e.target.closest&&e.target.
  msg.textContent='Saving…';
  const {error}=await sb.from('votes').upsert({id:'sub_'+newId(),name:state.myName,dates:{},likes:{k:f.dataset.kind,n,u,o:state.me,t:Date.now()},date_notes:{},note:'',updated_at:new Date().toISOString()});
  if(error){msg.textContent='Could not save just now. Try again.';return}
- f.reset();f.hidden=true;msg.textContent='';await load()});
+ f.reset();f.hidden=true;msg.textContent='';expanded[f.dataset.kind==='artist'?'events':'stayList']=true;await load()});
 
 }
 
@@ -697,44 +721,60 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function byK(k){return document.querySelector('.stk[data-k="'+k+'"]')}
  function count(){var c=document.getElementById('stkCount');if(c)c.textContent='Hidden stickers found: '+found.length+' of '+total+(found.length<total?'. Poke around.':'. You got them all.')}
  function save(){try{localStorage.setItem(KEY,JSON.stringify(found))}catch(_){}}
- var tt;
  function wig(el){if(reduce)return;el.classList.remove('wig');void el.offsetWidth;el.classList.add('wig');setTimeout(function(){el.classList.remove('wig')},600)}
- function toast(k){
-  var t=document.getElementById('stkToast');
-  if(!t){t=document.createElement('div');t.id='stkToast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
-  t.innerHTML='<img alt="" src="'+byK(k).src+'"><span>Hidden sticker found! '+found.length+' of '+total+'</span><button type="button">Show me</button>';
-  t.querySelector('button').onclick=function(){var el=byK(k);el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(function(){wig(el)},reduce?0:600);t.classList.remove('on')};
-  t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},5000);
+ var hintT,anchor=null;   // anchor = where the person just tapped (screen coordinates)
+ // The real sticker always lands in its own safe corner spot. This little copy shows next to the tap and fades, so nothing scrolls and nothing is covered for long.
+ function hint(k,r){
+  var old=document.getElementById('stkHint');if(old)old.remove();
+  var p=document.createElement('div');p.id='stkHint';p.className='stkhint';p.setAttribute('role','status');
+  p.innerHTML='<img alt="" src="'+byK(k).src+'"><span>Sticker found! '+found.length+' of '+total+'<small>It is in the corner of this section</small></span>';
+  document.body.appendChild(p);
+  function place(){
+   p.style.left='0px';
+   var w=p.offsetWidth,h=p.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+   var x=Math.min(Math.max(8,r.left+(r.right-r.left)/2-w/2),Math.max(8,vw-w-8));
+   var y=r.top-h-10;if(y<56)y=Math.min(r.bottom+10,vh-h-8);
+   p.style.left=x+'px';p.style.top=Math.max(8,y)+'px';
+  }
+  place();p.querySelector('img').addEventListener('load',place);
+  clearTimeout(hintT);hintT=setTimeout(function(){p.classList.add('out');setTimeout(function(){p.remove()},450)},2800);
  }
- function reveal(k,quiet){
+ function reveal(k,quiet,r){
   var el=byK(k);if(!el||!el.classList.contains('hid')||el.classList.contains('found'))return;
   var isNew=found.indexOf(k)<0;
   if(isNew){found.push(k);save()}
   el.classList.add('found');count();
-  if(isNew&&!quiet)toast(k);
+  if(isNew&&!quiet&&r)hint(k,r);
  }
+ document.addEventListener('click',function(e){   // capture phase: grab the tap position before the lists re-render
+  var t=e.target.closest&&e.target.closest('button');
+  if(t)anchor=t.getBoundingClientRect();
+  else if(e.target.closest&&e.target.closest('.heroin h1'))anchor={left:e.clientX,right:e.clientX,top:e.clientY,bottom:e.clientY};
+  else anchor=null;
+ },true);
+ document.addEventListener('submit',function(e){anchor=(e.submitter||e.target).getBoundingClientRect()},true);
  found.forEach(function(k){reveal(k,true)});count();
  document.getElementById('stkClear').addEventListener('click',function(){
   found=[];save();votes=0;taps=new WeakMap();
   document.querySelectorAll('.stk.found').forEach(function(el){el.classList.remove('found','wig')});
-  var t=document.getElementById('stkToast');if(t)t.classList.remove('on');
+  var hh=document.getElementById('stkHint');if(hh)hh.remove();
   count();
  });
  var votes=0;
  function hit(e,sel){return e.target.closest&&e.target.closest(sel)}
  document.addEventListener('click',function(e){
   var b=hit(e,'button');
-  if(b&&b.dataset&&b.dataset.w&&b.getAttribute('aria-pressed')!=='true'){votes++;reveal('i');if(votes>=2)reveal('b')}   // 1st and 2nd date vote
-  if(b&&b.classList.contains('heart')&&b.getAttribute('aria-pressed')==='false')reveal('d');   // heart a card
-  if(b&&b.id==='copyLink')reveal('c');   // share icon
-  if(b&&b.dataset&&b.dataset.g&&b.dataset.g!=='all')reveal('e');   // pick a music genre
-  if(b&&b.dataset&&b.dataset.ag&&b.dataset.ag!=='all')reveal('f');   // pick an activity type
+  if(b&&b.dataset&&b.dataset.w&&b.getAttribute('aria-pressed')!=='true'){votes++;reveal('i',false,anchor);if(votes>=2)reveal('b',false,anchor)}   // 1st and 2nd date vote
+  if(b&&b.classList.contains('heart')&&b.getAttribute('aria-pressed')==='false')reveal('d',false,anchor);   // heart a card
+  if(b&&b.id==='copyLink')reveal('c',false,anchor);   // share icon
+  if(b&&b.dataset&&b.dataset.g&&b.dataset.g!=='all')reveal('e',false,anchor);   // pick a music genre
+  if(b&&b.dataset&&b.dataset.ag&&b.dataset.ag!=='all')reveal('f',false,anchor);   // pick an activity type
   var h=hit(e,'.heroin h1');   // tap the big title 3 times
-  if(h){var n=(taps.get(h)||0)+1;taps.set(h,n);if(n>=3)reveal('h')}
+  if(h){var n=(taps.get(h)||0)+1;taps.set(h,n);if(n>=3)reveal('h',false,anchor)}
  });
- document.addEventListener('submit',function(e){if(e.target&&e.target.id==='nameForm')reveal('a')});   // save your name
+ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='nameForm')reveal('a',false,anchor)});   // save your name
  var f=document.querySelector('footer');   // reach the footer
- if('IntersectionObserver' in window&&f){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)reveal('g')})},{threshold:.6});io.observe(f)}
+ if('IntersectionObserver' in window&&f){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)reveal('g',false,(document.getElementById('stkCount')||f).getBoundingClientRect())})},{threshold:.6});io.observe(f)}
  function burst(el){
   if(reduce)return;
   var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
