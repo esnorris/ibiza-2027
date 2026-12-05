@@ -167,11 +167,11 @@ section[id]{scroll-margin-top:60px}
 </div></section>
 
 <section class="band" id="music"><div class="wrap">
-  <h2>Club nights worth planning around</h2>
+  <h2>Club nights and artists worth planning around</h2>
   <div class="watch"><b>When will 2027 be announced?</b> In 2026, residency announcements landed mostly in January and February (Carl Cox, Defected, the [UNVRS] lineup and others), and closing-party dates firmed up over the summer. Expect the same rhythm: lock dates loosely now, then buy tickets once 2027 lineups drop around early 2027. Track it on <a href="https://www.beatportal.com/articles/1281659-ibiza-2026-dj-residencies" target="_blank" rel="noopener">Beatportal's residency guide</a> and the <a href="https://ticketsibiza.com/ibiza-calendar/ibiza-closing-parties-calendar/" target="_blank" rel="noopener">closing-party calendar</a>.</div>
-  <p class="lede">House, techno, and bass picks, leaning underground over EDM. Heart the ones you'd want to hit. Dates shown are from the 2026 season as a guide to which night of the week each party runs.</p>
+  <p class="lede">House, techno, and bass picks, leaning underground over EDM. Heart the ones you'd want to hit. Dates shown are from the 2026 season as a guide to which night of the week each party runs. Cards tagged "Artist to watch" are DJs who played Ibiza in 2026 and are not confirmed for 2027, so heart them and we will watch for their dates once lineups drop. This list will be updated once the 2027 shows are announced.</p>
   <div class="filters" role="group" aria-label="Filter by genre">
-    <button data-g="all" aria-pressed="true">All</button><button data-g="house" aria-pressed="false">House</button><button data-g="techno" aria-pressed="false">Techno</button><button data-g="bass" aria-pressed="false">Bass / DnB</button><button data-g="closing" aria-pressed="false">Closing parties</button>
+    <button data-g="all" aria-pressed="true">All</button><button data-g="house" aria-pressed="false">House</button><button data-g="techno" aria-pressed="false">Techno</button><button data-g="bass" aria-pressed="false">Bass / DnB</button><button data-g="closing" aria-pressed="false">Closing parties</button><button data-g="artist" aria-pressed="false">Artists to watch</button>
   </div>
   <div class="list" id="events"></div>
 </div></section>
@@ -407,7 +407,7 @@ function renderTally(){
  const voters=Object.keys(state.all).length;
  const bars=ws.filter(o=>o.s).slice(0,3).map(o=>`<div class="tb"><div class="tbh"><span>${esc(o.w.d)}</span><span>${o.s} pts</span></div><div class="tbt"><i style="width:${Math.round(o.s/maxS*100)}%"></i></div></div>`).join('')||'<p class="small">No date votes yet</p>';
  const nights=top(EVENTS,3).map(o=>`<div class="tn"><span>${esc(o.x.n)}</span><span>♥ ${o.c}</span></div>`).join('')||'<p class="small">No hearts yet</p>';
- document.getElementById('tallyHero').innerHTML=`<h2>Where it stands</h2><div class="small" style="margin-bottom:14px">${voters} ${voters===1?'person has':'people have'} voted</div>${bars}<div class="th">Top club nights</div>${nights}`;
+ document.getElementById('tallyHero').innerHTML=`<h2>Where it stands</h2><div class="small" style="margin-bottom:14px">${voters} ${voters===1?'person has':'people have'} voted</div>${bars}<div class="th">Top club nights and artists</div>${nights}`;
  const block=(t,items)=>`<div class="tcard"><h3>${t}</h3>${items.length?`<ol>${items.join('')}</ol>`:'<p class="small">Nothing yet</p>'}</div>`;
  document.getElementById('tallyMore').innerHTML=
   block('Boats & water',top(BOATS,3).map(o=>`<li>${esc(o.x.n)} <span class="small">♥ ${o.c}</span></li>`))+
@@ -505,6 +505,20 @@ function calcBudget(){
 BF.forEach(k=>bi(k).addEventListener('input',calcBudget));calcBudget();
 /* ---- shared itinerary ---- */
 state.plan={win:'',d:{}};let planT=null,planKey='';
+const ARTISTS=[
+ {id:'r1',u:'https://www.ibiza-spotlight.com/dj/silva-bumpa',n:'Silva Bumpa',v:'House, garage and bass',p:'2026 Ibiza dates included PIV Ibiza (9 Jun), Pyramid at Amnesia (9 Aug) and a Josh Baker You&Me party (20 Aug).'},
+ {id:'r2',u:'https://www.ibiza-spotlight.com/dj/mph',n:'MPH',v:'House and bass',p:'2026 dates included FISHER (16 Jul), Calvin Harris at Ushuaïa (21 Aug) and CamelPhat Summer of Love at Hï (18 Sep).'},
+ {id:'r3',u:'https://www.ibiza-spotlight.com/dj/kettama-b2b-silva-bumpa',n:'Kettama presents Steel City',v:'House, techno and UK garage',p:'A residency inspired by his Steel City Dance Discs label. In 2026 it included a 6 Jul night with a Kettama B2B Silva Bumpa set.'},
+ {id:'r4',u:'https://www.ibiza-spotlight.com/night/promoters/bass-jamz-528',n:'Gaskin and Bass Jamz',v:'528 Ibiza · Fridays and Sundays',p:'Gaskin returned for a second Bass Jamz season in 2026. September dates were 4 Sep and 27 Sep.'},
+ {id:'r5',u:'https://www.ibiza-spotlight.com/magazine/2026/02/ibiza-2026-clubbing-updates-february-1',n:'Max Dean and NEXUP',v:'House and bass · Amnesia and 528',p:'His label and party series moved up the Ibiza ladder in 2026, including a NEXUP night at 528 on 13 Sep.'},
+ {id:'r6',u:'https://electronicgroove.com/ims-dalt-vila-returns-to-ibiza-with-2026-lineup/',n:'Appetite',v:'House, disco, techno and garage',p:'Bristol-born party that expanded to Ibiza in 2026. Elliot Schooling and Liam Palmer represented it at IMS Dalt Vila and PIV Ibiza.'},
+ {id:'r7',u:'https://www.ibiza-spotlight.com/dj/silva-bumpa-b2b-dr-banana',n:'Josh Baker presents You&Me',v:'House and garage',p:'Terraza nights in 2026 with Enzo Siragusa, Silva Bumpa B2B Dr. Banana (16 Jul) and Josh Baker B2B Kettama (20 Aug).'},
+ {id:'r8',u:'https://www.ibiza-spotlight.com/dj/enzo-siragusa-b2b-silva-bumpa',n:'Enzo Siragusa',v:'House and garage',p:'Played a B2B with Silva Bumpa on a 2026 bill and appeared at You&Me.'},
+ {id:'r9',u:'https://www.ibiza-spotlight.com/dj/interplanetary-criminal-b2b-silva-bumpa',n:'Interplanetary Criminal',v:'Garage and bass house',p:'Shared a 2026 Pyramid bill (9 Aug) with Silva Bumpa, Luke Dean and Sidney Charles.'},
+ {id:'r10',u:'https://www.ibiza-spotlight.com/dj/mph',n:'Skream',v:'Bass and house',p:'Played the Club Knuckles room at Hï on the 18 Sep 2026 CamelPhat night, alongside MPH.'}
+];
+const ARTIST_G={"r1": ["house", "bass"], "r2": ["house", "bass"], "r3": ["house", "techno", "bass"], "r4": ["house", "bass"], "r5": ["house", "bass"], "r6": ["house", "techno"], "r7": ["house", "bass"], "r8": ["house", "bass"], "r9": ["house", "bass"], "r10": ["bass"]};
+ARTISTS.forEach(a=>EVENTS.push(Object.assign({},a,{g:ARTIST_G[a.id].concat("artist"),v:"Artist to watch \u00b7 "+a.v})));
 const FREE=[{id:'x1',n:'Beach day'},{id:'x2',n:'Long lunch'},{id:'x3',n:'Rest day'},{id:'x4',n:'Travel day'},{id:'x5',n:'Boat day'},{id:'x6',n:'Club night (lineup TBA)'},{id:'x7',n:'Sunset spot'}];
 const PLAN_LIVE=false;
 const itemById=id=>EVENTS.find(x=>x.id===id)||BOATS.find(x=>x.id===id)||ACTS.find(x=>x.id===id)||FREE.find(x=>x.id===id);
