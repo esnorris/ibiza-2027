@@ -54,6 +54,20 @@ section[id]{scroll-margin-top:60px}
 .leaflet-popup-content{font-family:Inter,sans-serif;color:#111;margin:10px 14px}.leaflet-popup-content b{display:block;margin-bottom:2px}.leaflet-popup-content a{color:#0b5fb0}
 .mapfail{padding:24px;color:var(--text)}
 </style>
+<style>
+.band{position:relative}
+.stk{position:absolute;top:calc(var(--w)*-.42);right:var(--r);transition:transform .2s,right .5s;width:var(--w);height:auto;z-index:4;transform:rotate(var(--rot));transform-origin:50% 60%;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));}
+.stk:hover{transform:rotate(var(--rot)) scale(1.06)}
+.stk.wig{animation:stkwig .55s ease-in-out}
+@keyframes stkwig{0%{transform:rotate(var(--rot))}20%{transform:rotate(calc(var(--rot) + 14deg)) scale(1.08)}40%{transform:rotate(calc(var(--rot) - 12deg)) scale(1.08)}60%{transform:rotate(calc(var(--rot) + 8deg))}80%{transform:rotate(calc(var(--rot) - 5deg))}100%{transform:rotate(var(--rot))}}
+.stk.hid{display:none}.stk.hid.found{display:block;animation:stkpop .65s cubic-bezier(.3,1.5,.5,1)}
+@keyframes stkpop{0%{transform:rotate(var(--rot)) scale(0);opacity:0}60%{transform:rotate(calc(var(--rot) + 10deg)) scale(1.2);opacity:1}100%{transform:rotate(var(--rot)) scale(1)}}
+#stkToast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:70;display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--acc);color:var(--text);padding:8px 16px 8px 8px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#stkToast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#stkToast button{margin-left:6px;min-height:36px;padding:0 12px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;font-size:13px}#stkToast img{height:44px;width:auto}
+.stkcount{display:inline-block;margin-top:8px}
+.cfi{position:fixed;width:8px;height:12px;z-index:60;pointer-events:none;border-radius:1px}
+@media(max-width:700px){.stk{width:calc(var(--w)*.62)!important;top:calc(var(--w)*-.26);right:calc(var(--r) + 2%)}}
+</style>
 </head><body>
 
 <style>
@@ -164,7 +178,7 @@ section[id]{scroll-margin-top:60px}
 .day select{width:100%;font-size:15px}
 .note{width:100%;min-height:90px;border:1px solid var(--line);padding:10px;background:var(--surf);color:var(--text);border-radius:0}
 </style>
-<section class="band" id="dates"><div class="wrap">
+<section class="band" id="dates"><img class="stk hid" data-k="a" src="stickers/a.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:6%;--w:128px;--rot:-4deg"><img class="stk hid" data-k="i" src="stickers/i.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:19%;--w:118px;--rot:5deg"><div class="wrap">
   <h2>Pick our dates</h2>
   <p class="lede">Six windows running from Thursday to Wednesday (we can shift if needed).</p>
   <div class="bestline" id="best" aria-live="polite"></div>
@@ -172,7 +186,7 @@ section[id]{scroll-margin-top:60px}
   <p class="small" style="margin-top:12px">What's listed as "likely on" is based on 2026's schedule. 2027 dates are not announced yet, so treat these as patterns, not bookings.</p>
 </div></section>
 
-<section class="band" id="music"><div class="wrap">
+<section class="band" id="music"><img class="stk hid" data-k="c" src="stickers/c.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:15%;--w:118px;--rot:3deg"><div class="wrap">
   <h2>Club nights and artists worth planning around</h2>
   <div class="watch"><b>When will 2027 be announced?</b> In 2026, residency announcements landed mostly in January and February (Carl Cox, Defected, the [UNVRS] lineup and others), and closing-party dates firmed up over the summer. Expect the same rhythm: lock dates loosely now, then buy tickets once 2027 lineups drop around early 2027. Track it on <a href="https://www.beatportal.com/articles/1281659-ibiza-2026-dj-residencies" target="_blank" rel="noopener">Beatportal's residency guide</a> and the <a href="https://ticketsibiza.com/ibiza-calendar/ibiza-closing-parties-calendar/" target="_blank" rel="noopener">closing-party calendar</a>.</div>
   <p class="lede">House, techno, and bass picks. Heart the ones you'd want to hit. Dates shown are from the 2026 season - this list will be updated once the 2027 shows are announced.</p>
@@ -184,14 +198,14 @@ section[id]{scroll-margin-top:60px}
     <form class="sform" data-kind="artist" hidden><input name="n" maxlength="80" placeholder="Artist or party name" aria-label="Name" required><input name="u" type="url" maxlength="400" placeholder="Link (https://...)" aria-label="Link" required><button type="submit">Add</button><button type="button" data-cancel>Cancel</button><p class="small sfmsg" role="status"></p></form></div>
 </div></section>
 
-<section class="band" id="boats"><div class="wrap">
+<section class="band" id="boats"><img class="stk hid" data-k="e" src="stickers/e.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:4%;--w:124px;--rot:-6deg"><div class="wrap">
   <h2>Boats, decks and water</h2>
   <p class="lede">Yes, you can DJ on a boat. Several private charters rent Pioneer gear and take a USB, or let you bring your own DJ. Day trips stop for swimming, paddleboards and snorkelling.</p>
   <div class="list" id="boatList"></div>
   <p class="small" style="margin-top:12px">Prices are as listed by each operator for 2026 and will change for 2027.</p>
 </div></section>
 
-<section class="band" id="stay"><div class="wrap">
+<section class="band" id="stay"><img class="stk hid" data-k="d" src="stickers/d.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:11%;--w:112px;--rot:5deg"><div class="wrap">
   <h2>Where to stay</h2>
   <p class="lede">For this trip (chill days, a few big nights), a villa between Ibiza Town and Playa d'en Bossa is the sweet spot: DC10, Hï, [UNVRS] and Pacha are all a short taxi away. San Antonio wins on sunsets and price; Santa Eulalia on calm. More in <a href="https://www.ibiza-spotlight.com/magazine/2025/01/feature-ibiza-virgin-guide-where-stay-ibiza" target="_blank" rel="noopener">Ibiza Spotlight's area guide</a>.</p>
   <div class="list" id="stayList"></div>
@@ -199,14 +213,14 @@ section[id]{scroll-margin-top:60px}
     <form class="sform" data-kind="stay" hidden><input name="n" maxlength="80" placeholder="Hotel, villa or Airbnb name" aria-label="Name" required><input name="u" type="url" maxlength="400" placeholder="Link (https://...)" aria-label="Link" required><button type="submit">Add</button><button type="button" data-cancel>Cancel</button><p class="small sfmsg" role="status"></p></form></div>
 </div></section>
 
-<section class="band" id="daytime"><div class="wrap">
+<section class="band" id="daytime"><img class="stk hid" data-k="f" src="stickers/f.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:5%;--w:100px;--rot:-3deg"><div class="wrap">
   <h2>Daytime in Ibiza</h2>
   <p class="lede">Ideas for the in-between days.</p>
   <div class="filters" id="actFilters" role="group" aria-label="Filter daytime activities"><button type="button" data-ag="all" aria-pressed="true">All</button><button type="button" data-ag="beach" aria-pressed="false">Beaches</button><button type="button" data-ag="food" aria-pressed="false">Food and lunch</button><button type="button" data-ag="sunset" aria-pressed="false">Sunset</button><button type="button" data-ag="market" aria-pressed="false">Markets and town</button><button type="button" data-ag="hike" aria-pressed="false">Hikes</button><button type="button" data-ag="water" aria-pressed="false">Water</button><button type="button" data-ag="wellness" aria-pressed="false">Wellness</button></div>
   <div class="list" id="actList"></div>
 </div></section>
 
-<section class="band" id="map"><div class="wrap">
+<section class="band" id="map"><img class="stk hid" data-k="b" src="stickers/b.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:13%;--w:122px;--rot:4deg"><div class="wrap">
   <h2>Map of the island</h2>
   <p class="lede">Where the clubs, beaches, viewpoints and stay areas sit relative to each other. Tap a pin for a link to Google Maps. Pins are approximate, so use the Google Maps link for exact directions.</p>
   <div class="mapkey" id="mapKey" role="group" aria-label="Filter map pins"></div>
@@ -223,7 +237,7 @@ section[id]{scroll-margin-top:60px}
   </div>
 </div></section>
 
-<section class="band" id="costs"><div class="wrap">
+<section class="band" id="costs"><img class="stk hid" data-k="h" src="stickers/h.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:5%;--w:126px;--rot:3deg"><div class="wrap">
   <h2>Flights and costs</h2>
   <div class="panel" style="margin-top:0"><h3>Find flights</h3>
     <p class="small" style="margin:0 0 12px">Your home airport is saved on this device only. Airlines only sell fares so far ahead, so results may be empty for now.</p>
@@ -246,7 +260,7 @@ section[id]{scroll-margin-top:60px}
   </div>
 </div></section>
 
-<section class="band" id="tally"><div class="wrap">
+<section class="band" id="tally"><img class="stk hid" data-k="g" src="stickers/g.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" style="--r:12%;--w:76px;--rot:-5deg"><div class="wrap">
   <h2>What the group likes</h2>
   <p class="lede">Live totals from everyone's hearts on boats, daytime ideas and stays. Dates count yes as 2 and maybe as 1 in the card at the top.</p>
   <div class="tally" id="tallyMore"></div>
@@ -257,7 +271,7 @@ section[id]{scroll-margin-top:60px}
   </div>
 </div></section>
 
-<footer class="band small" style="border-top:1px solid var(--line)"><div class="wrap">Anyone with this link can vote, so keep it in the group chat. 
+<footer class="band small" style="border-top:1px solid var(--line)"><div class="wrap">Anyone with this link can vote, so keep it in the group chat.<br><span class="stkcount" id="stkCount"></span> 
 Event info from 2026 listings on Resident Advisor, Ibiza Spotlight, ticketsibiza.com, DJ Mag, Ibiza Rocks and venue sites. Boat details from TicketMarketIbiza, SamBoat and Click&amp;Boat listings. Daytime ideas from Ibiza Spotlight, Spain.info, Komoot, Civitatis, Clubtickets, Barcelo and venue sites. Stays from Airbnb, Vrbo, Expedia and hotel sites. Event dates and prices last checked Dec 4, 2026. Check every price and date before booking.
 </div></footer>
 
@@ -673,5 +687,69 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(on){const n=a.parentElement;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}})}
  window.addEventListener('scroll',upd,{passive:true});upd()})();
 
+</script>
+<script>
+(function(){
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var KEY='ibz_stk',found=[],taps=new WeakMap();
+ try{found=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){found=[]}
+ var total=document.querySelectorAll('.stk.hid').length;
+ function byK(k){return document.querySelector('.stk[data-k="'+k+'"]')}
+ function count(){var c=document.getElementById('stkCount');if(c)c.textContent='Hidden stickers found: '+found.length+' of '+total+(found.length<total?'. Poke around.':'. You got them all.')}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(found))}catch(_){}}
+ var tt;
+ function wig(el){if(reduce)return;el.classList.remove('wig');void el.offsetWidth;el.classList.add('wig');setTimeout(function(){el.classList.remove('wig')},600)}
+ function toast(k){
+  var t=document.getElementById('stkToast');
+  if(!t){t=document.createElement('div');t.id='stkToast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
+  t.innerHTML='<img alt="" src="'+byK(k).src+'"><span>Hidden sticker found! '+found.length+' of '+total+'</span><button type="button">Show me</button>';
+  t.querySelector('button').onclick=function(){var el=byK(k);el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(function(){wig(el)},reduce?0:600);t.classList.remove('on')};
+  t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},5000);
+ }
+ function reveal(k,quiet){
+  var el=byK(k);if(!el||!el.classList.contains('hid')||el.classList.contains('found'))return;
+  var isNew=found.indexOf(k)<0;
+  if(isNew){found.push(k);save()}
+  el.classList.add('found');count();
+  if(isNew&&!quiet)toast(k);
+ }
+ found.forEach(function(k){reveal(k,true)});count();
+ var votes=0;
+ function hit(e,sel){return e.target.closest&&e.target.closest(sel)}
+ document.addEventListener('click',function(e){
+  var b=hit(e,'button');
+  if(b&&b.dataset&&b.dataset.w&&b.getAttribute('aria-pressed')!=='true'){votes++;reveal('i');if(votes>=2)reveal('b')}   // 1st and 2nd date vote
+  if(b&&b.classList.contains('heart')&&b.getAttribute('aria-pressed')==='false')reveal('d');   // heart a card
+  if(b&&b.id==='copyLink')reveal('c');   // share icon
+  if(b&&b.dataset&&b.dataset.g&&b.dataset.g!=='all')reveal('e');   // pick a music genre
+  if(b&&b.dataset&&b.dataset.ag&&b.dataset.ag!=='all')reveal('f');   // pick an activity type
+  var h=hit(e,'.heroin h1');   // tap the big title 3 times
+  if(h){var n=(taps.get(h)||0)+1;taps.set(h,n);if(n>=3)reveal('h')}
+ });
+ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='nameForm')reveal('a')});   // save your name
+ var f=document.querySelector('footer');   // reach the footer
+ if('IntersectionObserver' in window&&f){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){reveal('g');io.disconnect()}})},{threshold:.6});io.observe(f)}
+ function burst(el){
+  if(reduce)return;
+  var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  var cols=['#FFB547','#FF7A52','#F4F1EA','#7FD1C7','#C58BFF','#FF6FA8'];
+  for(var i=0;i<28;i++){
+   var d=document.createElement('i');d.className='cfi';
+   d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=cols[i%cols.length];
+   document.body.appendChild(d);
+   var a=Math.random()*Math.PI*2,v=80+Math.random()*140;
+   var dx=Math.cos(a)*v,dy=Math.sin(a)*v-90;
+   var an=d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+(dy+260)+'px) rotate('+(Math.random()*720-360)+'deg)',opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'});
+   an.onfinish=(function(n){return function(){n.remove()}})(d);
+  }
+ }
+ document.addEventListener('click',function(e){   // tap a found sticker: wiggle, and 5 taps = confetti
+  var el=hit(e,'.stk');if(!el)return;
+  wig(el);
+  var n=(taps.get(el)||0)+1;
+  if(n>=5){n=0;burst(el)}
+  taps.set(el,n);
+ });
+})();
 </script>
 </body></html>
