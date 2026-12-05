@@ -146,8 +146,6 @@ section[id]{scroll-margin-top:60px}
 #events.list{grid-template-columns:1fr;gap:0}
 #events .item{background:none;border:0;border-top:1px solid var(--line);padding:18px 0}#events .item:last-child{border-bottom:1px solid var(--line)}
 .watch{background:var(--surf);border:1px solid var(--line);padding:16px 18px;margin:12px 0 18px}.watch b{color:var(--acc)}
-.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:18px}
-.area{background:var(--surf);border:1px solid var(--line);padding:14px 16px}.area h3{font-size:20px;margin-bottom:4px}.area p{margin:0;font-size:14px;color:var(--mute)}
 .tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .tcard{background:var(--surf);border:1px solid var(--line);padding:18px}.tcard h3{font-size:22px}.tcard ol{margin:8px 0 0;padding-left:20px}.tcard li{margin:4px 0}
 .how{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:14px;max-width:none}.how li{margin:2px 0}
@@ -196,7 +194,6 @@ section[id]{scroll-margin-top:60px}
 <section class="band" id="stay"><div class="wrap">
   <h2>Where to stay</h2>
   <p class="lede">For this trip (chill days, a few big nights), a villa between Ibiza Town and Playa d'en Bossa is the sweet spot: DC10, Hï, [UNVRS] and Pacha are all a short taxi away. San Antonio wins on sunsets and price; Santa Eulalia on calm. More in <a href="https://www.ibiza-spotlight.com/magazine/2025/01/feature-ibiza-virgin-guide-where-stay-ibiza" target="_blank" rel="noopener">Ibiza Spotlight's area guide</a>.</p>
-  <div class="areas" id="areas"></div>
   <div class="list" id="stayList"></div>
   <div class="sugg"><button type="button" class="more" data-open="stay">+ Suggest a place to stay</button>
     <form class="sform" data-kind="stay" hidden><input name="n" maxlength="80" placeholder="Hotel, villa or Airbnb name" aria-label="Name" required><input name="u" type="url" maxlength="400" placeholder="Link (https://...)" aria-label="Link" required><button type="submit">Add</button><button type="button" data-cancel>Cancel</button><p class="small sfmsg" role="status"></p></form></div>
@@ -335,13 +332,6 @@ const BOATS=[
  {id:'b5',u:'https://ticketmarketibiza.com/?p=20450',n:'Formentera day by charter',v:'Longer route',p:'Formentera is an optional route on the Saxdor charter above (listed at €2,250 in high season, with an optional restaurant lunch).',m:'Water day'},
  {id:'b6',u:'https://ticketmarketibiza.com/?p=20450',n:'Es Vedrà and west coast coves',v:'Sunset run',p:'The west coast route on the Saxdor charter covers Cala Bassa, Cala Conta, Cala Tarida and views of Es Vedrà. Pairs well with your own sunset set on deck.',m:'Water day'}
 ];
-const AREAS=[
- ['Ibiza Town / Talamanca','Walkable old town and marina, Pacha and Chinois close, Hï and Ushuaïa about 10 min by taxi.'],
- ['Playa d\'en Bossa','Right on the club strip. Loud, convenient, near the airport.'],
- ['San Antonio','Sunsets, cheaper rooms, 528 Ibiza nearby; boats to Cala Bassa and Cala Conta.'],
- ['Santa Eulalia','Quieter east coast, palm promenade, boats to Formentera.'],
- ['Sant Josep countryside','Private villas with pools; need taxis or a rental car.']
-];
 const STAYS=[
  {id:'s1',u:'https://www.airbnb.com/rooms/12185490',n:'Villa Suki (Sant Josep)',v:'Villa · sleeps 8 · 4 bed, private pool',p:'About 3 km to Playa d\'en Bossa and the airport, 5 km to Ibiza Town. Rated 4.79 on 131 Airbnb reviews.',m:'Best fit for club nights'},
  {id:'s7',u:'https://www.airbnb.com/rooms/11134234',n:'Villa Mika (Sant Josep)',v:'Villa · sleeps 8 · 4 bed, 3 en suite, private pool',p:'Fenced, tree-lined garden with BBQ and sun decks. About 5 minutes by car to Playa d\'en Bossa, Ibiza Town and the airport, so it works for club nights like Villa Suki.',m:'Closest match to Villa Suki'},
@@ -466,7 +456,6 @@ document.addEventListener('click',e=>{
 const noteEl=document.getElementById('note');
 document.getElementById('wins').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.c;if(!k)return;state.mine.dateNotes=state.mine.dateNotes||{};const v=e.target.value.slice(0,280);if(v)state.mine.dateNotes[k]=v;else delete state.mine.dateNotes[k];save()});
 noteEl.addEventListener('input',()=>{state.mine.note=noteEl.value.slice(0,500);save()});
-document.getElementById('areas').innerHTML=AREAS.map(a=>`<div class="area"><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></div>`).join('');
 
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
 const newId=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+Date.now().toString(36)+Math.random().toString(36).slice(2);
